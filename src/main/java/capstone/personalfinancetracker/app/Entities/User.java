@@ -3,6 +3,7 @@ package capstone.personalfinancetracker.app.Entities;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 /**
  *  User is a Java Entity Class which is tied to a table in the application database
@@ -32,14 +33,22 @@ public class User {
     @Column(name = "user_creation_date")
     private Timestamp userCreationDate;
 
+    @OneToMany(mappedBy = "user")
+    private List<IncomeReport> userIncomeReports; // maps to the foreign key in IncomeReport
+
+    @OneToMany(mappedBy = "user")
+    private List<IncomeStream> userIncomeStreams;
+
     // CONSTRUCTOR
-    public User(Long userId, String userFirstName, String userLastName, String userEmail, String userPasswordHash, Timestamp userCreationDate) {
+    public User(Long userId, String userFirstName, String userLastName, String userEmail, String userPasswordHash, Timestamp userCreationDate, List<IncomeReport> userIncomeReports, List<IncomeStream> userIncomeStreams) {
         this.userId = userId;
         this.userFirstName = userFirstName;
         this.userLastName = userLastName;
         this.userEmail = userEmail;
         this.userPasswordHash = userPasswordHash;
         this.userCreationDate = userCreationDate;
+        this.userIncomeReports = userIncomeReports;
+        this.userIncomeStreams = userIncomeStreams;
     }
 
     // NO ARG CONSTRUCTOR
@@ -49,7 +58,6 @@ public class User {
 
 
     // GETTERS AND SETTERS BELOW
-
     public Long getUserId() {
         return userId;
     }
@@ -96,5 +104,21 @@ public class User {
 
     public void setUserCreationDate(Timestamp userCreationDate) {
         this.userCreationDate = userCreationDate;
+    }
+
+    public List<IncomeReport> getUserIncomeReports() {
+        return userIncomeReports;
+    }
+
+    public void setUserIncomeReports(List<IncomeReport> userIncomeReports) {
+        this.userIncomeReports = userIncomeReports;
+    }
+
+    public List<IncomeStream> getUserIncomeStreams() {
+        return userIncomeStreams;
+    }
+
+    public void setUserIncomeStreams(List<IncomeStream> userIncomeStreams) {
+        this.userIncomeStreams = userIncomeStreams;
     }
 }

@@ -2,6 +2,8 @@ package capstone.personalfinancetracker.app.Entities;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "income_reports")
 public class IncomeReport {
@@ -21,11 +23,15 @@ public class IncomeReport {
     @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false) // foreign key
     private User user;
 
-    public IncomeReport(Long incomeReportId, String incomeReportName, String incomeReportCreationDate, User user) {
+    @OneToMany(mappedBy = "incomeReport")
+    private List<IncomeStream> reportIncomeStreams;
+
+    public IncomeReport(Long incomeReportId, String incomeReportName, String incomeReportCreationDate, User user, List<IncomeStream> reportIncomeStreams) {
         this.incomeReportId = incomeReportId;
         this.incomeReportName = incomeReportName;
         this.incomeReportCreationDate = incomeReportCreationDate;
         this.user = user;
+        this.reportIncomeStreams = reportIncomeStreams;
     }
 
     public IncomeReport() {
@@ -62,5 +68,13 @@ public class IncomeReport {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public List<IncomeStream> getReportIncomeStreams() {
+        return reportIncomeStreams;
+    }
+
+    public void setReportIncomeStreams(List<IncomeStream> reportIncomeStreams) {
+        this.reportIncomeStreams = reportIncomeStreams;
     }
 }
