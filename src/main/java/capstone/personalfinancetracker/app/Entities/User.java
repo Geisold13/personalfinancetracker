@@ -33,14 +33,29 @@ public class User {
     @Column(name = "user_creation_date")
     private Timestamp userCreationDate;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "incomeReportUser")
     private List<IncomeReport> userIncomeReports; // maps to the foreign key in IncomeReport
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "incomeStreamUser")
     private List<IncomeStream> userIncomeStreams;
 
+    @OneToMany(mappedBy = "expenseReportUser")
+    private List<ExpenseReport> userExpenseReports;
+
+    @OneToMany(mappedBy = "expenseStreamUser")
+    private List<ExpenseStream> userExpenseStreams;
+
+    @OneToMany(mappedBy = "budgetReportuser")
+    private List<BudgetReport> userBudgetReports;
+
+    @OneToMany(mappedBy = "budgetStreamUser")
+    private List<BudgetStream> userBudgetStreams;
+
+    @OneToMany(mappedBy = "savingsPlanUser")
+    private List<SavingsPlan> userSavingsPlans;
+
     // CONSTRUCTOR
-    public User(Long userId, String userFirstName, String userLastName, String userEmail, String userPasswordHash, Timestamp userCreationDate, List<IncomeReport> userIncomeReports, List<IncomeStream> userIncomeStreams) {
+    public User(Long userId, String userFirstName, String userLastName, String userEmail, String userPasswordHash, Timestamp userCreationDate, List<IncomeReport> userIncomeReports, List<IncomeStream> userIncomeStreams, List<ExpenseReport> userExpenseReports, List<ExpenseStream> userExpenseStreams, List<BudgetReport> userBudgetReports, List<BudgetStream> userBudgetStreams, List<SavingsPlan> userSavingsPlans) {
         this.userId = userId;
         this.userFirstName = userFirstName;
         this.userLastName = userLastName;
@@ -49,6 +64,11 @@ public class User {
         this.userCreationDate = userCreationDate;
         this.userIncomeReports = userIncomeReports;
         this.userIncomeStreams = userIncomeStreams;
+        this.userExpenseReports = userExpenseReports;
+        this.userExpenseStreams = userExpenseStreams;
+        this.userBudgetReports = userBudgetReports;
+        this.userBudgetStreams = userBudgetStreams;
+        this.userSavingsPlans = userSavingsPlans;
     }
 
     // NO ARG CONSTRUCTOR
@@ -120,5 +140,45 @@ public class User {
 
     public void setUserIncomeStreams(List<IncomeStream> userIncomeStreams) {
         this.userIncomeStreams = userIncomeStreams;
+    }
+
+    public List<ExpenseReport> getUserExpenseReports() {
+        return userExpenseReports;
+    }
+
+    public void setUserExpenseReports(List<ExpenseReport> userExpenseReports) {
+        this.userExpenseReports = userExpenseReports;
+    }
+
+    public List<ExpenseStream> getUserExpenseStreams() {
+        return userExpenseStreams;
+    }
+
+    public void setUserExpenseStreams(List<ExpenseStream> userExpenseStreams) {
+        this.userExpenseStreams = userExpenseStreams;
+    }
+
+    public List<BudgetReport> getUserBudgetReports() {
+        return userBudgetReports;
+    }
+
+    public void setUserBudgetReports(List<BudgetReport> userBudgetReports) {
+        this.userBudgetReports = userBudgetReports;
+    }
+
+    public List<BudgetStream> getUserBudgetStreams() {
+        return userBudgetStreams;
+    }
+
+    public void setUserBudgetStreams(List<BudgetStream> userBudgetStreams) {
+        this.userBudgetStreams = userBudgetStreams;
+    }
+
+    public List<SavingsPlan> getUserSavingsPlans() {
+        return userSavingsPlans;
+    }
+
+    public void setUserSavingsPlans(List<SavingsPlan> userSavingsPlans) {
+        this.userSavingsPlans = userSavingsPlans;
     }
 }

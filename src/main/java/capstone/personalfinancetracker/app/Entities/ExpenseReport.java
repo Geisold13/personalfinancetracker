@@ -3,6 +3,7 @@ package capstone.personalfinancetracker.app.Entities;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 @Entity
 @Table(name = "expense_reports")

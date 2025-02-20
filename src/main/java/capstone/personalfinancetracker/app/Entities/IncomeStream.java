@@ -23,7 +23,7 @@ public class IncomeStream {
 
     @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false) // foreign key
-    private User user;
+    private User incomeStreamUser;
 
     @ManyToOne
     @JoinColumn(name = "income_report_id", referencedColumnName = "income_report_id", nullable = false) // foreign key
@@ -33,12 +33,12 @@ public class IncomeStream {
     @JoinColumn(name = "income_category_id", referencedColumnName = "income_category_id", nullable = false) // foreign key
     private IncomeCategory incomeCategory;
 
-    public IncomeStream(Long incomeStreamId, String incomeStreamName, Double incomeStreamAmount, String incomeStreamDescription, User user, IncomeReport incomeReport, IncomeCategory incomeCategory) {
+    public IncomeStream(Long incomeStreamId, String incomeStreamName, Double incomeStreamAmount, String incomeStreamDescription, User incomeStreamUser, IncomeReport incomeReport, IncomeCategory incomeCategory) {
         this.incomeStreamId = incomeStreamId;
         this.incomeStreamName = incomeStreamName;
         this.incomeStreamAmount = incomeStreamAmount;
         this.incomeStreamDescription = incomeStreamDescription;
-        this.user = user;
+        this.incomeStreamUser = incomeStreamUser;
         this.incomeReport = incomeReport;
         this.incomeCategory = incomeCategory;
     }
@@ -79,12 +79,12 @@ public class IncomeStream {
         this.incomeStreamDescription = incomeStreamDescription;
     }
 
-    public User getUser() {
-        return user;
+    public User getIncomeStreamUser() {
+        return incomeStreamUser;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setIncomeStreamUser(User incomeStreamUser) {
+        this.incomeStreamUser = incomeStreamUser;
     }
 
     public IncomeReport getIncomeReport() {

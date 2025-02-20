@@ -2,6 +2,7 @@ package capstone.personalfinancetracker.app.Entities;
 
 import jakarta.persistence.*;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 @Entity
@@ -17,20 +18,20 @@ public class IncomeReport {
     private String incomeReportName;
 
     @Column(name = "income_report_creation_date")
-    private String incomeReportCreationDate;
+    private Timestamp incomeReportCreationDate;
 
     @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false) // foreign key
-    private User user;
+    private User incomeReportUser;
 
     @OneToMany(mappedBy = "incomeReport")
     private List<IncomeStream> reportIncomeStreams;
 
-    public IncomeReport(Long incomeReportId, String incomeReportName, String incomeReportCreationDate, User user, List<IncomeStream> reportIncomeStreams) {
+    public IncomeReport(Long incomeReportId, String incomeReportName, Timestamp incomeReportCreationDate, User incomeReportUser, List<IncomeStream> reportIncomeStreams) {
         this.incomeReportId = incomeReportId;
         this.incomeReportName = incomeReportName;
         this.incomeReportCreationDate = incomeReportCreationDate;
-        this.user = user;
+        this.incomeReportUser = incomeReportUser;
         this.reportIncomeStreams = reportIncomeStreams;
     }
 
@@ -54,20 +55,20 @@ public class IncomeReport {
         this.incomeReportName = incomeReportName;
     }
 
-    public String getIncomeReportCreationDate() {
+    public Timestamp getIncomeReportCreationDate() {
         return incomeReportCreationDate;
     }
 
-    public void setIncomeReportCreationDate(String incomeReportCreationDate) {
+    public void setIncomeReportCreationDate(Timestamp incomeReportCreationDate) {
         this.incomeReportCreationDate = incomeReportCreationDate;
     }
 
-    public User getUser() {
-        return user;
+    public User getIncomeReportUser() {
+        return incomeReportUser;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setIncomeReportUser(User incomeReportUser) {
+        this.incomeReportUser = incomeReportUser;
     }
 
     public List<IncomeStream> getReportIncomeStreams() {
