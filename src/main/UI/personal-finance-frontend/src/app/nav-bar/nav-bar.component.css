@@ -1,0 +1,44 @@
+.nav-bar-container {
+  border: solid black;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-bar-header {
+  border: solid black;
+
+  display: inline-block;
+  margin-left: 150px;
+
+}
+
+.nav-container {
+  width: auto;
+
+}
+
+.nav-list-container {
+  width: auto;
+
+  display: flex;
+  flex-direction: row;
+}
+
+.nav-list-item {
+  width: 100px;
+  margin-right: 20px;
+  border: solid black;
+  color: black;
+}
+
+.log-in-button {
+  margin-right: 150px;
+
+
+}
+
+
+
