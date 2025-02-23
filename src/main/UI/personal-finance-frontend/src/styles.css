@@ -4,6 +4,8 @@
   margin: 0;
   padding: 0;
 
+  box-sizing: border-box; /* Makes sure borders and padding don't add to width */
+
   font-family: Verdana, serif;
 }
 
@@ -14,4 +16,24 @@ li {
 
 a {
   text-decoration: none;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: lighter;
+}
+
+button {
+  background-color: rgb(21, 182, 239);
+  border: 2px solid black;
+  border-radius: 10px;
+}
+
+button:hover {
+  background-color: rgb(111, 210, 245);
+}
+
+button:active {
+  background-color: rgb(6, 65, 86);
+  color: white;
 }
