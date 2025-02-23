@@ -1,0 +1,134 @@
+.income-tracker-container {
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+  height: auto;
+
+  border: solid black;
+}
+
+.income-table-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+
+  width: auto;
+  border: solid black;
+}
+
+.action-button-container {
+  width: 100%;
+  height: 80px;
+
+  display: flex;
+}
+
+.action-button-family {
+  width: 50%;
+  border: solid black;
+
+  display: flex;
+  align-items: center;
+}
+
+.action-button-family-right {
+
+  justify-content: flex-end;
+}
+
+.manipulate-income-stream-buttons {
+  width: 150px;
+  height: 50px;
+  margin-right: 20px;
+
+
+  font-size: 16px;
+}
+
+.manipulate-income-report-buttons {
+  width: 100px;
+  height: 50px;
+
+  margin-left: 20px;
+
+  font-size: 16px;
+}
+
+.income-table {
+
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 100px;
+  width: 1320px;
+  height: auto;
+
+  border: solid black;
+}
+
+.income-table-header {
+  display: flex;
+
+  width: 100%;
+  height: 60px;
+}
+
+.income-header-cell {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 60px;
+  border: 1px solid black;
+  background-color: rgb(64, 64, 64);
+}
+
+.income-header-cell-title {
+  color: rgb(200, 200, 200);
+}
+
+.income-table-row {
+  display: flex;
+
+  width: 100%;
+  height: 50px;
+
+}
+
+.income-table-cell {
+  width: 220px;
+  height: 50px;
+
+  border: 1px solid black;
+}
+
+.income-stats-container {
+
+  display: flex;
+  flex-direction: column;
+
+  width: 1320px;
+  height: auto;
+  margin-top: 50px;
+
+}
+
+.income-header-cell-invisible {
+  width: 220px;
+  height: 60px;
+  border: solid black;
+  visibility: hidden;
+}
+
+
+
+.income-table-cell-invisible {
+  width: 220px;
+  height: 50px;
+  visibility: hidden;
+}
+
