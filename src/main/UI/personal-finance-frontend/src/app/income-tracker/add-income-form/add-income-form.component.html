@@ -1,1 +1,60 @@
-<p>add-income-form works!</p>
+
+<!-- *ngIf is used to toggle visibility of the form
+     if showForm is true, the form is shown, otherwise
+     its removed from the DOM -->
+<div class="add-income-form-container">
+
+  <form class="add-income-form" action="/submit" method="POST">
+    <div class="add-income-form-element-container">
+      <label class="add-income-form-element-label add-income-form-first-element" for="income-name">Income Name: </label>
+      <input class="add-income-form-element-input" type="text" id="income-name" name="income_name" placeholder="My Income">
+    </div>
+    <div class="add-income-form-element-container">
+      <label class="add-income-form-element-label" for="net-amount">Net Amount: </label>
+      <input class="add-income-form-element-input" type="text" id="net-amount" name="income_amount" placeholder="0.00" >
+    </div>
+    <div class="add-income-form-element-container">
+      <label class="add-income-form-element-label" for="income-category">Category: </label>
+      <select class="add-income-form-element-input" name="income_category" id="income-category">
+        <option value="none" selected>None</option>
+        <option value="salary">Salary</option>
+        <option value="side hustle">Side Hustle</option>
+        <option value="investment">Investment</option>
+        <option value="business">Business</option>
+        <option value="rental">Rental</option>
+        <option value="retirement">Retirement</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="add-income-form-element-container">
+      <label class="add-income-form-element-label" for="income-frequency">Frequency: </label>
+      <select class="add-income-form-element-input" name="income_frequency" id="income-frequency">
+        <option value="na" selected>N/A</option>
+        <option value="hourly">Hourly</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="biweekly">Bi-Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="quarterly">Quarterly</option>
+        <option value="yearly">Yearly</option>
+        <option value="once only">Once Only</option>
+      </select>
+    </div>
+    <div class="add-income-form-element-container">
+      <label class="add-income-form-element-label" for="income-reoccurrence">Reoccurring? </label>
+      <select class="add-income-form-element-input" name="income_reoccurrence" id="income-reoccurrence">
+        <option value="yes" selected>Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+    <div class="add-income-form-element-container">
+      <label class="add-income-form-element-label" for="income-date">Income Date: </label>
+      <input class="add-income-form-element-input" type="date" id="income-date" name="income_name">
+    </div>
+    <div class="add-income-form-button-container">
+      <button type="submit" class="add-income-form-button" style="background-color: rgb(151, 255, 148) ">Submit</button>
+      <button type="reset" class="add-income-form-button">Reset</button>
+      <button type="button" class="add-income-form-button" style="background-color: rgb(255, 87, 87)" (click)= close()>Close</button>
+    </div>
+  </form>
+</div>

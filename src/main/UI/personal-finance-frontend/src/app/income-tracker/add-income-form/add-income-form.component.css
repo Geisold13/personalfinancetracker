@@ -1,0 +1,68 @@
+.add-income-form-container {
+
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+
+  border: 1px solid black;
+  background-color: rgba(145, 145, 145, 0.7);
+  backdrop-filter: blur(5px);
+
+
+}
+
+.add-income-form {
+
+  width: 400px;
+  height: auto;
+
+  border: 1px solid blue;
+  background-color: white;
+}
+
+.add-income-form-first-element {
+  margin-top: 50px;
+}
+.add-income-form-element-container {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+
+  border: 1px solid red;
+}
+
+.add-income-form-element-label {
+  margin-left: 50px;
+  display: inline-block;
+  width: 150px;
+  border: 1px solid green;
+}
+
+.add-income-form-element-input {
+  width: 150px;
+}
+
+.add-income-form-button-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 300px;
+  margin-left: 50px;
+  margin-bottom: 50px;
+  border: 1px solid black;
+}
+.add-income-form-button {
+  width: 80px;
+  height: 30px;
+
+  border: 1px solid black;
+}
