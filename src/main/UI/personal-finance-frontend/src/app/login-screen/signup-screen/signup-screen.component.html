@@ -1,1 +1,17 @@
-<p>signup-screen works!</p>
+<div class="signup-screen-container">
+  <div class="signup-screen">
+    <h1 class="signup-header">Sign Up</h1>
+    <form action="" class="signup-form">
+      <input class="signup-form-input-field" type="text" name="signup_user_firstname" placeholder="First Name">
+      <input class="signup-form-input-field" type="text" name="signup_user_lastname" placeholder="Last Name">
+      <input class="signup-form-input-field" type="email" name="signup_user_email" placeholder="Email">
+      <input class="signup-form-input-field" type="password" name="signup_user_password" placeholder="Password">
+      <input class="signup-form-input-field" type="password" name="signup_user_confirm_password" placeholder="Confirm Password">
+
+    </form>
+    <div class="signup-form-button-container">
+      <button class="signup-form-button signup-button">Sign Up!</button>
+      <button class="signup-form-button back-button" (click)="signup()">Back to Log In</button>
+    </div>
+  </div>
+</div>
