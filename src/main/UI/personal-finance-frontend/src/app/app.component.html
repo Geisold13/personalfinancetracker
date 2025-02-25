@@ -1,2 +1,5 @@
-<app-nav-bar></app-nav-bar>
-<app-income-tracker></app-income-tracker>
+<app-login-screen *ngIf="!isLoggedIn" (loginEvent)="onLogin()"></app-login-screen>
+<div class="main-application-container" *ngIf="isLoggedIn">
+  <app-nav-bar></app-nav-bar>
+  <app-income-tracker></app-income-tracker>
+</div>
