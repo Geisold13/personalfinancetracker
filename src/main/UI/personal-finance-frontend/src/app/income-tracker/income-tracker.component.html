@@ -23,45 +23,16 @@
         <div class="income-header-cell"><h2 class="income-header-cell-title">Reoccurring</h2></div>
         <div class="income-header-cell"><h2 class="income-header-cell-title">Date Entered</h2></div>
       </div>
-      <div class="income-table-row">
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-      </div>
-      <div class="income-table-row">
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-      </div>
-      <div class="income-table-row">
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-      </div>
-      <div class="income-table-row">
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-      </div>
-      <div class="income-table-row">
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
+
+      <div class="income-table-body">
+        <div class="income-table-row"  *ngFor="let income of incomeEntries">
+          <div class="income-table-cell">{{income.name}}</div>
+          <div class="income-table-cell">{{income.amount}}</div>
+          <div class="income-table-cell">{{income.category}}</div>
+          <div class="income-table-cell">{{income.frequency}}</div>
+          <div class="income-table-cell">{{income.reoccurring}}</div>
+          <div class="income-table-cell">{{income.date}}</div>
+        </div>
       </div>
     </div>
     <div class="income-stats-container">
@@ -73,15 +44,17 @@
         <div class="income-header-cell-invisible"></div>
         <div class="income-header-cell"><h2 class="income-header-cell-title">Total Net Income</h2></div>
       </div>
-      <div class="income-table-row">
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell-invisible"></div>
-        <div class="income-table-cell"></div>
+
+        <div class="income-table-row" >
+          <div class="income-table-cell"></div>
+          <div class="income-table-cell"></div>
+          <div class="income-table-cell"></div>
+          <div class="income-table-cell"></div>
+          <div class="income-table-cell-invisible"></div>
+          <div class="income-table-cell"></div>
       </div>
     </div>
+
     <div class="income-stats-container">
       <div class="income-table-header">
         <div class="income-header-cell"><h2 class="income-header-cell-title">Avg Y Income</h2></div>
@@ -100,10 +73,8 @@
         <div class="income-table-cell"></div>
       </div>
     </div>
-    <!--[showForm] = "showForm" is property binding.
-   the showForm property in the add-income-form component
-   will receive the value of showForm from the parent (income-tracker component)-->
-    <app-add-income-form *ngIf="showForm" (toggleForm)="toggleForm()"></app-add-income-form>
+
+    <app-add-income-form *ngIf="showForm" (toggleForm)="toggleForm()" (incomeAdded)="addIncome($event)"></app-add-income-form>
   </div>
 
 </section>
