@@ -10,7 +10,7 @@ public class IncomeStream {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "income_stream_id")
-    private Long incomeStreamId;
+    private int incomeStreamId;
 
     @Column(name = "income_stream_name")
     private String incomeStreamName;
@@ -33,7 +33,7 @@ public class IncomeStream {
     @JoinColumn(name = "income_category_id", referencedColumnName = "income_category_id", nullable = false) // foreign key
     private IncomeCategory incomeCategory;
 
-    public IncomeStream(Long incomeStreamId, String incomeStreamName, Double incomeStreamAmount, String incomeStreamDescription, User incomeStreamUser, IncomeReport incomeReport, IncomeCategory incomeCategory) {
+    public IncomeStream(int incomeStreamId, String incomeStreamName, Double incomeStreamAmount, String incomeStreamDescription, User incomeStreamUser, IncomeReport incomeReport, IncomeCategory incomeCategory) {
         this.incomeStreamId = incomeStreamId;
         this.incomeStreamName = incomeStreamName;
         this.incomeStreamAmount = incomeStreamAmount;
@@ -47,11 +47,11 @@ public class IncomeStream {
 
     }
 
-    public Long getIncomeStreamId() {
+    public int getIncomeStreamId() {
         return incomeStreamId;
     }
 
-    public void setIncomeStreamId(Long incomeStreamId) {
+    public void setIncomeStreamId(int incomeStreamId) {
         this.incomeStreamId = incomeStreamId;
     }
 

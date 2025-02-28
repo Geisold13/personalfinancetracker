@@ -12,29 +12,29 @@ public class ExpenseCategory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "expense_category_id")
-    private Long expenseCategoryId;
+    private int expenseCategoryId;
 
     @Column(name = "expense_category_name")
     private String expenseCategoryName;
 
     @OneToMany(mappedBy = "expenseCategory")
-    private List<IncomeStream> categoryIncomeStreams;
+    private List<ExpenseStream> categoryExpenseStreams;
 
-    public ExpenseCategory(Long expenseCategoryId, String expenseCategoryName, List<IncomeStream> categoryIncomeStreams) {
+    public ExpenseCategory(int expenseCategoryId, String expenseCategoryName, List<ExpenseStream> categoryExpenseStreams) {
         this.expenseCategoryId = expenseCategoryId;
         this.expenseCategoryName = expenseCategoryName;
-        this.categoryIncomeStreams = categoryIncomeStreams;
+        this.categoryExpenseStreams = categoryExpenseStreams;
     }
 
     public ExpenseCategory() {
 
     }
 
-    public Long getExpenseCategoryId() {
+    public int getExpenseCategoryId() {
         return expenseCategoryId;
     }
 
-    public void setExpenseCategoryId(Long expenseCategoryId) {
+    public void setExpenseCategoryId(int expenseCategoryId) {
         this.expenseCategoryId = expenseCategoryId;
     }
 
@@ -46,11 +46,11 @@ public class ExpenseCategory {
         this.expenseCategoryName = expenseCategoryName;
     }
 
-    public List<IncomeStream> getCategoryIncomeStreams() {
-        return categoryIncomeStreams;
+    public List<ExpenseStream> getCategoryExpenseStreams() {
+        return categoryExpenseStreams;
     }
 
-    public void setCategoryIncomeStreams(List<IncomeStream> categoryIncomeStreams) {
-        this.categoryIncomeStreams = categoryIncomeStreams;
+    public void setCategoryExpenseStreams(List<ExpenseStream> categoryExpenseStreams) {
+        this.categoryExpenseStreams = categoryExpenseStreams;
     }
 }

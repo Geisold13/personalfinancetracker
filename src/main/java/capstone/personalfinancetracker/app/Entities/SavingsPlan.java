@@ -11,7 +11,7 @@ public class SavingsPlan {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "savings_plan_id")
-    private Long savingsPlanId;
+    private int savingsPlanId;
 
     @Column(name = "savings_plan_name")
     private String savingsPlanName;
@@ -29,7 +29,7 @@ public class SavingsPlan {
     @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false)
     private User savingsPlanUser;
 
-    public SavingsPlan(Long savingsPlanId, String savingsPlanName, Double savingsPlanAmount, Date savingsPlanStartDate, Date savingsPlanEndDate, User savingsPlanUser) {
+    public SavingsPlan(int savingsPlanId, String savingsPlanName, Double savingsPlanAmount, Date savingsPlanStartDate, Date savingsPlanEndDate, User savingsPlanUser) {
         this.savingsPlanId = savingsPlanId;
         this.savingsPlanName = savingsPlanName;
         this.savingsPlanAmount = savingsPlanAmount;
@@ -42,11 +42,11 @@ public class SavingsPlan {
 
     }
 
-    public Long getSavingsPlanId() {
+    public int getSavingsPlanId() {
         return savingsPlanId;
     }
 
-    public void setSavingsPlanId(Long savingsPlanId) {
+    public void setSavingsPlanId(int savingsPlanId) {
         this.savingsPlanId = savingsPlanId;
     }
 

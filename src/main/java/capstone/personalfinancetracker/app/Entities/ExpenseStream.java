@@ -9,7 +9,7 @@ public class ExpenseStream {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "expense_stream_id")
-    private Long expenseStreamId;
+    private int expenseStreamId;
 
     @Column(name = "expense_stream_name")
     private String expenseStreamName;
@@ -32,7 +32,7 @@ public class ExpenseStream {
     @JoinColumn(name = "expense_category_id", referencedColumnName = "expense_category_id", nullable = false)
     private ExpenseCategory expenseCategory;
 
-    public ExpenseStream(Long expenseStreamId, String expenseStreamName, Double expenseStreamAmount, String expenseStreamDescription, User expenseStreamUser, ExpenseReport expenseReport, ExpenseCategory expenseCategory) {
+    public ExpenseStream(int expenseStreamId, String expenseStreamName, Double expenseStreamAmount, String expenseStreamDescription, User expenseStreamUser, ExpenseReport expenseReport, ExpenseCategory expenseCategory) {
         this.expenseStreamId = expenseStreamId;
         this.expenseStreamName = expenseStreamName;
         this.expenseStreamAmount = expenseStreamAmount;
@@ -46,11 +46,11 @@ public class ExpenseStream {
 
     }
 
-    public Long getExpenseStreamId() {
+    public int getExpenseStreamId() {
         return expenseStreamId;
     }
 
-    public void setExpenseStreamId(Long expenseStreamId) {
+    public void setExpenseStreamId(int expenseStreamId) {
         this.expenseStreamId = expenseStreamId;
     }
 

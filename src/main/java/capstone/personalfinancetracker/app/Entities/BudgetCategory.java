@@ -11,7 +11,7 @@ public class BudgetCategory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "budget_category_id")
-    private Long budgetCategoryId;
+    private int budgetCategoryId;
 
     @Column(name = "budget_category_name")
     private String budgetCategoryName;
@@ -19,7 +19,7 @@ public class BudgetCategory {
     @OneToMany(mappedBy = "budgetCategory")
     private List<BudgetStream> categoryBudgetStreams;
 
-    public BudgetCategory(Long budgetCategoryId, String budgetCategoryName, List<BudgetStream> categoryBudgetStreams) {
+    public BudgetCategory(int budgetCategoryId, String budgetCategoryName, List<BudgetStream> categoryBudgetStreams) {
         this.budgetCategoryId = budgetCategoryId;
         this.budgetCategoryName = budgetCategoryName;
         this.categoryBudgetStreams = categoryBudgetStreams;
@@ -29,11 +29,11 @@ public class BudgetCategory {
 
     }
 
-    public Long getBudgetCategoryId() {
+    public int getBudgetCategoryId() {
         return budgetCategoryId;
     }
 
-    public void setBudgetCategoryId(Long budgetCategoryId) {
+    public void setBudgetCategoryId(int budgetCategoryId) {
         this.budgetCategoryId = budgetCategoryId;
     }
 

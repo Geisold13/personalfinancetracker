@@ -9,7 +9,7 @@ public class BudgetStream {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "budget_stream_id")
-    private Long budgetStreamId;
+    private int budgetStreamId;
 
     @Column(name = "budget_stream_name")
     private String budgetStreamName;
@@ -32,7 +32,7 @@ public class BudgetStream {
     @JoinColumn(name = "budget_category_id", referencedColumnName = "budget_category_id", nullable = false)
     private BudgetCategory budgetCategory;
 
-    public BudgetStream(Long budgetStreamId, String budgetStreamName, Double budgetStreamAmount, String budgetStreamDescription, User budgetStreamUser, BudgetReport budgetReport, BudgetCategory budgetCategory) {
+    public BudgetStream(int budgetStreamId, String budgetStreamName, Double budgetStreamAmount, String budgetStreamDescription, User budgetStreamUser, BudgetReport budgetReport, BudgetCategory budgetCategory) {
         this.budgetStreamId = budgetStreamId;
         this.budgetStreamName = budgetStreamName;
         this.budgetStreamAmount = budgetStreamAmount;
@@ -46,11 +46,11 @@ public class BudgetStream {
 
     }
 
-    public Long getBudgetStreamId() {
+    public int getBudgetStreamId() {
         return budgetStreamId;
     }
 
-    public void setBudgetStreamId(Long budgetStreamId) {
+    public void setBudgetStreamId(int budgetStreamId) {
         this.budgetStreamId = budgetStreamId;
     }
 

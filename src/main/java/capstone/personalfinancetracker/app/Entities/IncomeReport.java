@@ -12,7 +12,7 @@ public class IncomeReport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "income_report_id")
-    private Long incomeReportId;
+    private int incomeReportId;
 
     @Column(name = "income_report_name")
     private String incomeReportName;
@@ -27,7 +27,7 @@ public class IncomeReport {
     @OneToMany(mappedBy = "incomeReport")
     private List<IncomeStream> reportIncomeStreams;
 
-    public IncomeReport(Long incomeReportId, String incomeReportName, Timestamp incomeReportCreationDate, User incomeReportUser, List<IncomeStream> reportIncomeStreams) {
+    public IncomeReport(int incomeReportId, String incomeReportName, Timestamp incomeReportCreationDate, User incomeReportUser, List<IncomeStream> reportIncomeStreams) {
         this.incomeReportId = incomeReportId;
         this.incomeReportName = incomeReportName;
         this.incomeReportCreationDate = incomeReportCreationDate;
@@ -39,11 +39,11 @@ public class IncomeReport {
 
     }
 
-    public Long getIncomeReportId() {
+    public int getIncomeReportId() {
         return incomeReportId;
     }
 
-    public void setIncomeReportId(Long incomeReportId) {
+    public void setIncomeReportId(int incomeReportId) {
         this.incomeReportId = incomeReportId;
     }
 

@@ -11,7 +11,7 @@ public class IncomeCategory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "income_category_id")
-    private Long incomeCategoryId;
+    private int incomeCategoryId;
 
     @Column(name = "income_category_name")
     private String incomeCategoryName;
@@ -20,7 +20,7 @@ public class IncomeCategory {
     private List<IncomeStream> categoryIncomeStreams;
 
 
-    public IncomeCategory(Long incomeCategoryId, String incomeCategoryName, List<IncomeStream> categoryIncomeStreams) {
+    public IncomeCategory(int incomeCategoryId, String incomeCategoryName, List<IncomeStream> categoryIncomeStreams) {
         this.incomeCategoryId = incomeCategoryId;
         this.incomeCategoryName = incomeCategoryName;
         this.categoryIncomeStreams = categoryIncomeStreams;
@@ -30,11 +30,11 @@ public class IncomeCategory {
 
     }
 
-    public Long getIncomeCategoryId() {
+    public int getIncomeCategoryId() {
         return incomeCategoryId;
     }
 
-    public void setIncomeCategoryId(Long incomeCategoryId) {
+    public void setIncomeCategoryId(int incomeCategoryId) {
         this.incomeCategoryId = incomeCategoryId;
     }
 

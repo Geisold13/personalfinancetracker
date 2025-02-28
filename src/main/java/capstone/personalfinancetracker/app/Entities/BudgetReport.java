@@ -12,7 +12,7 @@ public class BudgetReport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "budget_report_id")
-    private Long budgetReportId;
+    private int budgetReportId;
 
     @Column(name = "budget_report_name")
     private String budgetReportName;
@@ -27,7 +27,7 @@ public class BudgetReport {
     @OneToMany(mappedBy = "budgetReport")
     private List<BudgetStream> reportBudgetStreams;
 
-    public BudgetReport(Long budgetReportId, String budgetReportName, Timestamp budgetReportCreationDate, User budgetReportUser, List<BudgetStream> reportBudgetStreams) {
+    public BudgetReport(int budgetReportId, String budgetReportName, Timestamp budgetReportCreationDate, User budgetReportUser, List<BudgetStream> reportBudgetStreams) {
         this.budgetReportId = budgetReportId;
         this.budgetReportName = budgetReportName;
         this.budgetReportCreationDate = budgetReportCreationDate;
@@ -39,11 +39,11 @@ public class BudgetReport {
 
     }
 
-    public Long getBudgetReportId() {
+    public int getBudgetReportId() {
         return budgetReportId;
     }
 
-    public void setBudgetReportId(Long budgetReportId) {
+    public void setBudgetReportId(int budgetReportId) {
         this.budgetReportId = budgetReportId;
     }
 

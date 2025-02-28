@@ -1,5 +1,6 @@
 package capstone.personalfinancetracker.app.Entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
@@ -16,7 +17,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
-    private Long userId;
+    private int userId;
 
     @Column(name = "user_first_name")
     private String userFirstName;
@@ -28,6 +29,7 @@ public class User {
     private String userEmail;
 
     @Column(name = "user_password_hash")
+    @JsonProperty("userPassword")
     private String userPasswordHash;
 
     @Column(name = "user_creation_date")
@@ -45,7 +47,7 @@ public class User {
     @OneToMany(mappedBy = "expenseStreamUser")
     private List<ExpenseStream> userExpenseStreams;
 
-    @OneToMany(mappedBy = "budgetReportuser")
+    @OneToMany(mappedBy = "budgetReportUser")
     private List<BudgetReport> userBudgetReports;
 
     @OneToMany(mappedBy = "budgetStreamUser")
@@ -55,7 +57,7 @@ public class User {
     private List<SavingsPlan> userSavingsPlans;
 
     // CONSTRUCTOR
-    public User(Long userId, String userFirstName, String userLastName, String userEmail, String userPasswordHash, Timestamp userCreationDate, List<IncomeReport> userIncomeReports, List<IncomeStream> userIncomeStreams, List<ExpenseReport> userExpenseReports, List<ExpenseStream> userExpenseStreams, List<BudgetReport> userBudgetReports, List<BudgetStream> userBudgetStreams, List<SavingsPlan> userSavingsPlans) {
+    public User(int userId, String userFirstName, String userLastName, String userEmail, String userPasswordHash, Timestamp userCreationDate, List<IncomeReport> userIncomeReports, List<IncomeStream> userIncomeStreams, List<ExpenseReport> userExpenseReports, List<ExpenseStream> userExpenseStreams, List<BudgetReport> userBudgetReports, List<BudgetStream> userBudgetStreams, List<SavingsPlan> userSavingsPlans) {
         this.userId = userId;
         this.userFirstName = userFirstName;
         this.userLastName = userLastName;
@@ -71,6 +73,14 @@ public class User {
         this.userSavingsPlans = userSavingsPlans;
     }
 
+    public User(String userFirstName, String userLastName, String userEmail, String userPasswordHash) {
+        this.userFirstName = userFirstName;
+        this.userLastName = userLastName;
+        this.userEmail = userEmail;
+        this.userPasswordHash = userPasswordHash;
+        userCreationDate = new Timestamp(System.currentTimeMillis());
+    }
+
     // NO ARG CONSTRUCTOR
     public User() {
 
@@ -78,11 +88,11 @@ public class User {
 
 
     // GETTERS AND SETTERS BELOW
-    public Long getUserId() {
+    public int getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(int userId) {
         this.userId = userId;
     }
 
