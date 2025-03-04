@@ -2,6 +2,7 @@ package capstone.personalfinancetracker.app.Data;
 
 import capstone.personalfinancetracker.app.Entities.User;
 import capstone.personalfinancetracker.app.Repository.UserRepository;
+import capstone.personalfinancetracker.app.Service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -10,21 +11,22 @@ import org.springframework.stereotype.Component;
 public class DataInitializer implements CommandLineRunner {
 
     @Autowired
-    private UserRepository userRepository;
+    private UserService userService;
 
-    public DataInitializer(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public DataInitializer(UserService userService) {
+        this.userService = userService;
     }
 
     @Override
     public void run(String... args) throws Exception {
 
-        userRepository.deleteAll();
+        userService.deleteAllUsers();
 
-        if (userRepository.count() == 0) {
-
-            User user = new User("Gage", "Eisold", "joemomma123@gmail.com", "13131414");
-            userRepository.save(user);
+        if (userService.getUserCount() == 0) {
+            String userPassword = "13131414";
+            String userPasswordHash = userService.createUserPasswordHash(userPassword);
+            User user = new User("Gage", "Eisold", "joemomma123@gmail.com", userPasswordHash);
+            userService.saveUser(user);
         }
     }
 }
