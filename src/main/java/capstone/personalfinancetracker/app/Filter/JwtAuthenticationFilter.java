@@ -24,7 +24,7 @@ import java.util.ArrayList;
 /**
  * The JwtAuthenticationFilter is a customer filter Java Class that intercepts
  * incoming HTTP requests, extracts the JSON Web Token, ensures its validity,
- * and sets authentication in the Spring Security Context if it is vallid.
+ * and sets authentication in the Spring Security Context if it is valid.
  */
 // extending the Class oncePerRequestFilter ensures the filter executes once per request.
 @Component
