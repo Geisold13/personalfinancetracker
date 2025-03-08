@@ -17,7 +17,7 @@ public class RegisterRequest {
     private String password;
 
     /**
-     * Constructor for RegisterRequest, uses @JsonProperty to map incoming JSON key's to fields in the RegisterResponse class
+     * Constructor for RegisterRequest, uses @JsonProperty to map incoming JSON key's to fields in the RegisterRequest class
      * @param firstname - first name of the user registering
      * @param lastname - last name of the user registering
      * @param email - email of the user registering
