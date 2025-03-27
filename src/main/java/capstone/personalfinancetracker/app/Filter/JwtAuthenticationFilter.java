@@ -6,6 +6,7 @@ import capstone.personalfinancetracker.app.Service.UserService;
 import capstone.personalfinancetracker.app.Utility.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,13 +56,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException {
 
         final String authHeader = request.getHeader("Authorization"); // retrieves Authorization header from incoming HTTP request
-        final String jwt; // declares String jwt to store incoming JSON Web token
+        String jwt = " "; // declares String jwt to store incoming JSON Web token
         final String userEmail; // declares String userEmail to store userEmail from JSON Web token
 
         // conditional checks if Authorization header is missing OR if the authorization header doesn't start with Bearer (Bearer is the start of the JWT)
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             // forwards request and response to the next filter chain, since JWT isn't present
-            filterChain.doFilter(request, response);
+           filterChain.doFilter(request, response);
             return; // exits the method
         }
 
