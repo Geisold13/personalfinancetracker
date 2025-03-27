@@ -5,18 +5,16 @@ import capstone.personalfinancetracker.app.Payload.Request.RegisterRequest;
 import capstone.personalfinancetracker.app.Payload.Response.AuthenticationResponse;
 import capstone.personalfinancetracker.app.Payload.Response.RegisterResponse;
 import capstone.personalfinancetracker.app.Service.AuthenticationService;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * This AuthenticationController class is a controller class that handles user authentication
  * http post requests
  * to the endpoints /api/auth/register for registering a new user and
- * /api/auth/authenticate for authenticating a user when they attempt to log-in with
+ * /api/auth/authenticate for authenticating a user when they attempt to log in with
  * email and password. Both http handler methods utilize AuthenticationService class
  * methods to handle business logic of registering a new user and authenticating a login
  * RegisterRequest and AuthenticationRequest are parameters used to store incoming registration data
@@ -41,23 +39,20 @@ public class AuthenticationController {
     /**
      * This method handles user registration requests to /register endpoint from the front end
      * @param request - registration data from the front end
-     * @return - ResponseEntity containing RegisterResponse data and 200 OK response
+     * @return - ResponseEntity containing RegisterResponse data and status code
      */
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> register(@RequestBody RegisterRequest request) {
-
-        return ResponseEntity.ok(authenticationService.register(request));
-
+        return authenticationService.register(request);
     }
 
     /**
      * This method handles user login authentication requests to /authenticate end from the front end
      * @param request - login data from the front end (email and password)
-     * @return - ResponseEntity containing AuthenticationResponse data (jwt token) and 200 OK response
+     * @return - ResponseEntity containing AuthenticationResponse data and status code
      */
     @PostMapping("/authenticate")
     public ResponseEntity<AuthenticationResponse> register(@RequestBody AuthenticationRequest request) {
-
-        return ResponseEntity.ok(authenticationService.authenticate(request));
+        return authenticationService.authenticate(request);
     }
 }
