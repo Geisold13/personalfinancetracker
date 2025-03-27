@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 /**
  * IncomeStream is a Java Entity Class which is tied to a table in the application database
- * IncomeStream Entity is tied to the 'users' table
+ * IncomeStream Entity is tied to the 'income_streams' table
  */
 @Entity
 @Table(name = "income_streams")
