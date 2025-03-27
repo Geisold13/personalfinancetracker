@@ -1,8 +1,11 @@
 package capstone.personalfinancetracker.app.Entities;
 
 import jakarta.persistence.*;
-import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
+/**
+ * IncomeStream is a Java Entity Class which is tied to a table in the application database
+ * IncomeStream Entity is tied to the 'users' table
+ */
 @Entity
 @Table(name = "income_streams")
 public class IncomeStream {
@@ -18,6 +21,12 @@ public class IncomeStream {
     @Column(name = "income_stream_amount")
     private Double incomeStreamAmount;
 
+    @Column(name = "income_stream_date")
+    private String incomeStreamDate;
+
+    @Column(name = "income_stream_category")
+    private String incomeStreamCategory;
+
     @Column(name = "income_stream_description")
     private String incomeStreamDescription;
 
@@ -29,23 +38,24 @@ public class IncomeStream {
     @JoinColumn(name = "income_report_id", referencedColumnName = "income_report_id", nullable = false) // foreign key
     private IncomeReport incomeReport;
 
-    @ManyToOne
-    @JoinColumn(name = "income_category_id", referencedColumnName = "income_category_id", nullable = false) // foreign key
-    private IncomeCategory incomeCategory;
-
-    public IncomeStream(int incomeStreamId, String incomeStreamName, Double incomeStreamAmount, String incomeStreamDescription, User incomeStreamUser, IncomeReport incomeReport, IncomeCategory incomeCategory) {
+    // all args constructor
+    public IncomeStream(int incomeStreamId, String incomeStreamName, Double incomeStreamAmount, String incomeStreamDate, String incomeStreamCategory, String incomeStreamDescription, User incomeStreamUser, IncomeReport incomeReport) {
         this.incomeStreamId = incomeStreamId;
         this.incomeStreamName = incomeStreamName;
         this.incomeStreamAmount = incomeStreamAmount;
+        this.incomeStreamDate = incomeStreamDate;
+        this.incomeStreamCategory = incomeStreamCategory;
         this.incomeStreamDescription = incomeStreamDescription;
         this.incomeStreamUser = incomeStreamUser;
         this.incomeReport = incomeReport;
-        this.incomeCategory = incomeCategory;
     }
 
+    // no args constructor
     public IncomeStream() {
 
     }
+
+    // GETTERS AND SETTERS BELOW
 
     public int getIncomeStreamId() {
         return incomeStreamId;
@@ -69,6 +79,22 @@ public class IncomeStream {
 
     public void setIncomeStreamAmount(Double incomeStreamAmount) {
         this.incomeStreamAmount = incomeStreamAmount;
+    }
+
+    public String getIncomeStreamDate() {
+        return incomeStreamDate;
+    }
+
+    public void setIncomeStreamDate(String incomeStreamDate) {
+        this.incomeStreamDate = incomeStreamDate;
+    }
+
+    public String getIncomeStreamCategory() {
+        return incomeStreamCategory;
+    }
+
+    public void setIncomeStreamCategory(String incomeStreamCategory) {
+        this.incomeStreamCategory = incomeStreamCategory;
     }
 
     public String getIncomeStreamDescription() {
@@ -95,11 +121,17 @@ public class IncomeStream {
         this.incomeReport = incomeReport;
     }
 
-    public IncomeCategory getIncomeCategory() {
-        return incomeCategory;
-    }
-
-    public void setIncomeCategory(IncomeCategory incomeCategory) {
-        this.incomeCategory = incomeCategory;
+    @Override
+    public String toString() {
+        return "IncomeStream{" +
+                "incomeStreamId=" + incomeStreamId +
+                ", incomeStreamName='" + incomeStreamName + '\'' +
+                ", incomeStreamAmount=" + incomeStreamAmount +
+                ", incomeStreamDate='" + incomeStreamDate + '\'' +
+                ", incomeStreamCategory='" + incomeStreamCategory + '\'' +
+                ", incomeStreamDescription='" + incomeStreamDescription + '\'' +
+                ", incomeStreamUser=" + incomeStreamUser +
+                //", incomeReport=" + incomeReport +
+                '}';
     }
 }
