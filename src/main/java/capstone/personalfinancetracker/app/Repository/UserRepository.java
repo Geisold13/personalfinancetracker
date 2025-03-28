@@ -7,10 +7,6 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    // this abstract method will help check whether an email a user provides when signing up
-    // already exists in the database
-    boolean existsByUserEmail(String email);
+    Optional<User> findByUserEmail(String email);
 
-
-    User findByUserEmail(String email);
 }
