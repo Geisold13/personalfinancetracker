@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface IncomeReportRepository extends JpaRepository<IncomeReport, Long> {
 
-    boolean existsByIncomeReportName(String incomeReportName);
+    boolean existsByIncomeReportNameAndIncomeReportUser(String incomeReportName, User user);
 
     Optional<IncomeReport> findByIncomeReportName(String incomeReportName);
 
