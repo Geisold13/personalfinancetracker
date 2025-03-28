@@ -9,9 +9,10 @@ import capstone.personalfinancetracker.app.Payload.Response.AuthenticationRespon
 import capstone.personalfinancetracker.app.Repository.UserRepository;
 import capstone.personalfinancetracker.app.Utility.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,9 +20,6 @@ import org.springframework.stereotype.Service;
  *  This AuthenticationService class is responsible for handling user authentication and registration logic.
  *  It interacts with the database, encodes passwords, verifies credentials, and generates JWT tokens for authenticated users
  *  using the injected userRepository, PasswordEncoder, JwtUtil, and Authentication manager classes.
- *
- *
- *
  */
 @Service
 public class AuthenticationService {
@@ -47,13 +45,45 @@ public class AuthenticationService {
      * @param request - contains registration data from the user
      * @return - Returns response message in RegisterResponse saying user has been created.
      */
-    public RegisterResponse register(RegisterRequest request) {
+    public ResponseEntity<RegisterResponse> register(RegisterRequest request) {
+
+        // StringBuilder created to store validation error messages
+        StringBuilder validationResponse = new StringBuilder();
+
+        // conditional checks if first name is not valid, and appends an error message to the StringBuilder
+        if (request.getFirstname() == null || request.getFirstname().trim().isEmpty() || !request.getFirstname().matches("^[a-zA-Z ]+$") || request.getFirstname().length() > 50) {
+            validationResponse.append("Invalid first name. ");
+        }
+
+        // conditional checks if last name is not valid, and appends an error message to the StringBuilder
+        if (request.getLastname() == null || request.getLastname().trim().isEmpty() || !request.getLastname().matches("^[a-zA-Z ]+$") || request.getLastname().length() > 50) {
+            validationResponse.append("Invalid last name. ");
+        }
+
+        // conditional checks if email is not valid, and appends an error message to the StringBuilder
+        if (request.getEmail() == null || request.getEmail().trim().isEmpty() || !request.getEmail().matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") || request.getEmail().length() > 100) {
+            validationResponse.append("Invalid email. ");
+        }
+
+        // conditional checks if password is not valid, and appends an error message to the StringBuilder
+        if (request.getPassword() == null || request.getPassword().trim().isEmpty() || !request.getPassword().matches("^[a-zA-Z0-9!@#$%^&*()\\-_=+]{8,255}$") || request.getPassword().length() < 8 || request.getPassword().length() > 255) {
+            validationResponse.append("Invalid password. ");
+        }
+
+        // checks if the StringBuilder is empty, negates the boolean, so if it's not empty, a response will be returned to the user with all errors
+        if (!validationResponse.isEmpty()) {
+            return new ResponseEntity<>(new RegisterResponse(validationResponse.toString()), HttpStatus.BAD_REQUEST);
+        }
+
+        // below is if there are no validation errors with user registration data.
+
 
         // creates new user with provided data inside request and saves to database
         User newUser = new User(request.getFirstname(), request.getLastname(), request.getEmail(), passwordEncoder.encode(request.getPassword()), Role.USER);
         userRepository.save(newUser);
+
         // returns response
-        return new RegisterResponse("User Created Successfully!");
+        return new ResponseEntity<>(new RegisterResponse("User Created Successfully!"), HttpStatus.OK);
     }
 
     /**
@@ -61,7 +91,26 @@ public class AuthenticationService {
      * @param request - contains login data from the user
      * @return - Returns response message in AuthenticationResponse with generated JSON Web Token
      */
-    public AuthenticationResponse authenticate(AuthenticationRequest request) {
+    public ResponseEntity<AuthenticationResponse> authenticate(AuthenticationRequest request) {
+
+        // StringBuilder created to store validation error messages
+        StringBuilder validationResponse = new StringBuilder();
+
+        // conditional checks if email is not valid, and appends an error message to the StringBuilder
+        if (request.getEmail() == null || request.getEmail().trim().isEmpty() || !request.getEmail().matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") || request.getEmail().length() > 100) {
+            validationResponse.append("Invalid email. ");
+        }
+
+        // conditional checks if password is not valid, and appends an error message to the StringBuilder
+        if (request.getPassword() == null || request.getPassword().trim().isEmpty() || !request.getPassword().matches("^[a-zA-Z0-9!@#$%^&*()\\-_=+]{8,255}$") || request.getPassword().length() < 8 || request.getPassword().length() > 255) {
+            validationResponse.append("Invalid password. ");
+        }
+
+        // checks if the StringBuilder is empty, negates the boolean, so if it's not empty, a response will be returned to the user with all errors
+        if (!validationResponse.isEmpty()) {
+            return new ResponseEntity<>(new AuthenticationResponse(validationResponse.toString()), HttpStatus.BAD_REQUEST);
+        }
+
 
         // authenticates the request using .authenticate from the AuthenticationManager and creates a new UsernamePasswordAuthenticationToken as an argument passed with user email and password
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
@@ -69,6 +118,7 @@ public class AuthenticationService {
 
         // generates new JSON web token using .generateJwt method from the jwtUtil class. Inserts user data as an argument, then returns AuthenticationResponse with the generated token
         var jwtToken = jwtUtil.generateJwt(user);
-        return new AuthenticationResponse(jwtToken);
+
+        return new ResponseEntity<>(new AuthenticationResponse(jwtToken, true, "Login Successful"), HttpStatus.OK);
     }
 }
