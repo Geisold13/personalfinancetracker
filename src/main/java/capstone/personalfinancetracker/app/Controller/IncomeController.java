@@ -1,6 +1,7 @@
 package capstone.personalfinancetracker.app.Controller;
 
 import capstone.personalfinancetracker.app.Payload.Request.IncomeReportRequest;
+import capstone.personalfinancetracker.app.Payload.Response.GenericResponse;
 import capstone.personalfinancetracker.app.Payload.Response.IncomeDataResponse;
 import capstone.personalfinancetracker.app.Payload.Response.IncomeReportDataResponse;
 import capstone.personalfinancetracker.app.Payload.Response.IncomeReportsResponse;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
  *
  */
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/income")
 public class IncomeController {
 
     // defines a private IncomeService field that will be used in the controller
@@ -38,7 +39,7 @@ public class IncomeController {
      */
     @PostMapping("/saveasreport")
     public ResponseEntity<IncomeDataResponse> receiveSaveAsIncomeData(@RequestBody IncomeReportRequest request) {
-        return ResponseEntity.ok().body(incomeService.saveAsIncome(request));
+        return incomeService.saveAsIncome(request);
     }
 
     /**
@@ -50,7 +51,18 @@ public class IncomeController {
      */
    @PostMapping("/savereport")
    public ResponseEntity<IncomeDataResponse> receiveSaveIncomeData(@RequestBody IncomeReportRequest request) {
-       return ResponseEntity.ok().body(incomeService.saveIncome(request));
+       return incomeService.saveIncome(request);
+   }
+
+    /**
+     * This requests handler method is responsible for handling POST requests to /deletereport endpoint
+     * from the front end. This is where the client (user) will submit the name of the report they want deleted.
+     * @param request - contains client request data from the front end (report name)
+     * @return - response entity containing GenericResponse (with a relevant response message
+     */
+   @PostMapping("/deletereport")
+   public ResponseEntity<GenericResponse> receiveDeleteIncomeData(@RequestBody IncomeReportRequest request) {
+       return incomeService.deleteIncome(request);
    }
 
     /**
@@ -61,7 +73,7 @@ public class IncomeController {
      */
    @GetMapping("/getallreports")
    public ResponseEntity<IncomeReportsResponse> sendIncomeReports() {
-        return ResponseEntity.ok().body(incomeService.getIncomeReports());
+        return incomeService.getIncomeReports();
    }
 
     /**
@@ -73,6 +85,6 @@ public class IncomeController {
      */
    @GetMapping("/getreport/{id}")
    public ResponseEntity<IncomeReportDataResponse> sendIncomeReport(@PathVariable int id) {
-        return ResponseEntity.ok().body(incomeService.getIncomeReportData(id));
+        return incomeService.getIncomeReportData(id);
    }
 }
