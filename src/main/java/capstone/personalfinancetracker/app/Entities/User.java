@@ -2,17 +2,23 @@ package capstone.personalfinancetracker.app.Entities;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.sql.Timestamp;
+import java.util.Collection;
 import java.util.List;
 
 /**
  *  User is a Java Entity Class which is tied to a table in the application database
  *  User Entity is tied to the 'users' table
+ *  This Entity implements the UserDetails interface which helps with authentication
+ *  and authorization in the spring security context.
  */
 @Entity
 @Table(name = "users")
-public class User {
+public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,13 +36,17 @@ public class User {
 
     @Column(name = "user_password_hash")
     @JsonProperty("userPassword")
-    private String userPasswordHash;
+    private String userPassword;
+
+    @Column(name = "user_role")
+    @Enumerated(EnumType.STRING)
+    private Role userRole;
 
     @Column(name = "user_creation_date")
     private Timestamp userCreationDate;
 
     @OneToMany(mappedBy = "incomeReportUser")
-    private List<IncomeReport> userIncomeReports; // maps to the foreign key in IncomeReport
+    private List<IncomeReport> userIncomeReports;
 
     @OneToMany(mappedBy = "incomeStreamUser")
     private List<IncomeStream> userIncomeStreams;
@@ -53,16 +63,14 @@ public class User {
     @OneToMany(mappedBy = "budgetStreamUser")
     private List<BudgetStream> userBudgetStreams;
 
-    @OneToMany(mappedBy = "savingsPlanUser")
-    private List<SavingsPlan> userSavingsPlans;
 
     // CONSTRUCTOR
-    public User(int userId, String userFirstName, String userLastName, String userEmail, String userPasswordHash, Timestamp userCreationDate, List<IncomeReport> userIncomeReports, List<IncomeStream> userIncomeStreams, List<ExpenseReport> userExpenseReports, List<ExpenseStream> userExpenseStreams, List<BudgetReport> userBudgetReports, List<BudgetStream> userBudgetStreams, List<SavingsPlan> userSavingsPlans) {
+    public User(int userId, String userFirstName, String userLastName, String userEmail, String userPassword, Timestamp userCreationDate, List<IncomeReport> userIncomeReports, List<IncomeStream> userIncomeStreams, List<ExpenseReport> userExpenseReports, List<ExpenseStream> userExpenseStreams, List<BudgetReport> userBudgetReports, List<BudgetStream> userBudgetStreams) {
         this.userId = userId;
         this.userFirstName = userFirstName;
         this.userLastName = userLastName;
         this.userEmail = userEmail;
-        this.userPasswordHash = userPasswordHash;
+        this.userPassword = userPassword;
         this.userCreationDate = userCreationDate;
         this.userIncomeReports = userIncomeReports;
         this.userIncomeStreams = userIncomeStreams;
@@ -70,15 +78,20 @@ public class User {
         this.userExpenseStreams = userExpenseStreams;
         this.userBudgetReports = userBudgetReports;
         this.userBudgetStreams = userBudgetStreams;
-        this.userSavingsPlans = userSavingsPlans;
     }
 
-    public User(String userFirstName, String userLastName, String userEmail, String userPasswordHash) {
+    public User(String userFirstName, String userLastName, String userEmail, String userPassword, Role userRole) {
         this.userFirstName = userFirstName;
         this.userLastName = userLastName;
         this.userEmail = userEmail;
-        this.userPasswordHash = userPasswordHash;
+        this.userPassword = userPassword;
+        this.userRole = userRole;
         userCreationDate = new Timestamp(System.currentTimeMillis());
+    }
+
+    public User(String userEmail, String userPassword) {
+        this.userEmail = userEmail;
+        this.userPassword = userPassword;
     }
 
     // NO ARG CONSTRUCTOR
@@ -120,12 +133,12 @@ public class User {
         this.userEmail = userEmail;
     }
 
-    public String getUserPasswordHash() {
-        return userPasswordHash;
+    public String getUserPassword() {
+        return userPassword;
     }
 
-    public void setUserPasswordHash(String userPasswordHash) {
-        this.userPasswordHash = userPasswordHash;
+    public void setUserPassword(String userPassword) {
+        this.userPassword = userPassword;
     }
 
     public Timestamp getUserCreationDate() {
@@ -184,11 +197,48 @@ public class User {
         this.userBudgetStreams = userBudgetStreams;
     }
 
-    public List<SavingsPlan> getUserSavingsPlans() {
-        return userSavingsPlans;
+
+    public void setUserRole(Role userRole) {
+        this.userRole = userRole;
     }
 
-    public void setUserSavingsPlans(List<SavingsPlan> userSavingsPlans) {
-        this.userSavingsPlans = userSavingsPlans;
+    public Role getUserRole() {
+        return userRole;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority(userRole.name()));
+
+    }
+
+    @Override
+    public String getPassword() {
+        return this.userPassword;
+    }
+
+    @Override
+    public String getUsername() {
+        return this.userEmail;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
     }
 }

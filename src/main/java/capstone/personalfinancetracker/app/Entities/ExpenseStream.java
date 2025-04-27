@@ -2,6 +2,11 @@ package capstone.personalfinancetracker.app.Entities;
 
 import jakarta.persistence.*;
 
+
+/**
+ * This ExpenseStream Entity Class represents the expense_streams table in the database
+ * Each instance of the ExpenseStream represents a row in the expense_streams table.
+ */
 @Entity
 @Table(name = "expense_streams")
 public class ExpenseStream {
@@ -17,6 +22,12 @@ public class ExpenseStream {
     @Column(name = "expense_stream_amount")
     private Double expenseStreamAmount;
 
+    @Column(name = "expense_stream_date")
+    private String expenseStreamDate;
+
+    @Column(name = "expense_stream_category")
+    private String expenseStreamCategory;
+
     @Column(name = "expense_stream_description")
     private String expenseStreamDescription;
 
@@ -28,18 +39,16 @@ public class ExpenseStream {
     @JoinColumn(name = "expense_report_id", referencedColumnName = "expense_report_id", nullable = false)
     private ExpenseReport expenseReport;
 
-    @ManyToOne
-    @JoinColumn(name = "expense_category_id", referencedColumnName = "expense_category_id", nullable = false)
-    private ExpenseCategory expenseCategory;
 
-    public ExpenseStream(int expenseStreamId, String expenseStreamName, Double expenseStreamAmount, String expenseStreamDescription, User expenseStreamUser, ExpenseReport expenseReport, ExpenseCategory expenseCategory) {
+    public ExpenseStream(int expenseStreamId, String expenseStreamName, Double expenseStreamAmount, String expenseStreamDate, String expenseStreamCategory, String expenseStreamDescription, User expenseStreamUser, ExpenseReport expenseReport) {
         this.expenseStreamId = expenseStreamId;
         this.expenseStreamName = expenseStreamName;
         this.expenseStreamAmount = expenseStreamAmount;
+        this.expenseStreamDate = expenseStreamDate;
+        this.expenseStreamCategory = expenseStreamCategory;
         this.expenseStreamDescription = expenseStreamDescription;
         this.expenseStreamUser = expenseStreamUser;
         this.expenseReport = expenseReport;
-        this.expenseCategory = expenseCategory;
     }
 
     public ExpenseStream() {
@@ -70,12 +79,20 @@ public class ExpenseStream {
         this.expenseStreamAmount = expenseStreamAmount;
     }
 
-    public User getExpenseStreamUser() {
-        return expenseStreamUser;
+    public String getExpenseStreamDate() {
+        return expenseStreamDate;
     }
 
-    public void setExpenseStreamUser(User expenseStreamUser) {
-        this.expenseStreamUser = expenseStreamUser;
+    public void setExpenseStreamDate(String expenseStreamDate) {
+        this.expenseStreamDate = expenseStreamDate;
+    }
+
+    public String getExpenseStreamCategory() {
+        return expenseStreamCategory;
+    }
+
+    public void setExpenseStreamCategory(String expenseStreamCategory) {
+        this.expenseStreamCategory = expenseStreamCategory;
     }
 
     public String getExpenseStreamDescription() {
@@ -86,19 +103,19 @@ public class ExpenseStream {
         this.expenseStreamDescription = expenseStreamDescription;
     }
 
+    public User getExpenseStreamUser() {
+        return expenseStreamUser;
+    }
+
+    public void setExpenseStreamUser(User expenseStreamUser) {
+        this.expenseStreamUser = expenseStreamUser;
+    }
+
     public ExpenseReport getExpenseReport() {
         return expenseReport;
     }
 
     public void setExpenseReport(ExpenseReport expenseReport) {
         this.expenseReport = expenseReport;
-    }
-
-    public ExpenseCategory getExpenseCategory() {
-        return expenseCategory;
-    }
-
-    public void setExpenseCategory(ExpenseCategory expenseCategory) {
-        this.expenseCategory = expenseCategory;
     }
 }
