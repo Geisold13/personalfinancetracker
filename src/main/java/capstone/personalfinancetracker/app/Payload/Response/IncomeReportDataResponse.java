@@ -26,6 +26,10 @@ public class IncomeReportDataResponse {
         this.incomeStreams = incomeStreams;
     }
 
+    public IncomeReportDataResponse(String message) {
+        this.message = message;
+    }
+
     // no arg constructor
     public IncomeReportDataResponse() {
 
