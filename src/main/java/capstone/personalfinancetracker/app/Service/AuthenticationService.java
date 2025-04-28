@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -51,17 +52,17 @@ public class AuthenticationService {
         StringBuilder validationResponse = new StringBuilder();
 
         // conditional checks if first name is not valid, and appends an error message to the StringBuilder
-        if (request.getFirstname() == null || request.getFirstname().trim().isEmpty() || !request.getFirstname().matches("^[a-zA-Z ]+$") || request.getFirstname().length() > 50) {
+        if (request.getFirstname() == null || request.getFirstname().trim().isEmpty() || !request.getFirstname().matches("^[a-zA-Z ]{2,50}$") || request.getFirstname().length() < 2 || request.getFirstname().length() > 50) {
             validationResponse.append("Invalid first name. ");
         }
 
         // conditional checks if last name is not valid, and appends an error message to the StringBuilder
-        if (request.getLastname() == null || request.getLastname().trim().isEmpty() || !request.getLastname().matches("^[a-zA-Z ]+$") || request.getLastname().length() > 50) {
+        if (request.getLastname() == null || request.getLastname().trim().isEmpty() || !request.getLastname().matches("^[a-zA-Z ]{2,50}$") || request.getLastname().length() < 2 || request.getLastname().length() > 50) {
             validationResponse.append("Invalid last name. ");
         }
 
         // conditional checks if email is not valid, and appends an error message to the StringBuilder
-        if (request.getEmail() == null || request.getEmail().trim().isEmpty() || !request.getEmail().matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") || request.getEmail().length() > 100) {
+        if (request.getEmail() == null || request.getEmail().trim().isEmpty() || !request.getEmail().matches("^(?!\\.)(?!.*\\.\\.)(?!.*\\.$)[a-zA-Z0-9._%+-]{1,64}(?<!\\.)@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\\.[a-zA-Z]{2,100})+$") || request.getEmail().length() > 100) {
             validationResponse.append("Invalid email. ");
         }
 
@@ -76,6 +77,12 @@ public class AuthenticationService {
         }
 
         // below is if there are no validation errors with user registration data.
+
+
+        // checks if email is already tied to another user (not allowed), if so, returns a response saying email is already tied to another account with appropriate response code.
+        if (userRepository.existsByUserEmail(request.getEmail())) {
+            return new ResponseEntity<>(new RegisterResponse("Email already tied to another user account."), HttpStatus.CONFLICT);
+        }
 
 
         // creates new user with provided data inside request and saves to database
@@ -97,13 +104,13 @@ public class AuthenticationService {
         StringBuilder validationResponse = new StringBuilder();
 
         // conditional checks if email is not valid, and appends an error message to the StringBuilder
-        if (request.getEmail() == null || request.getEmail().trim().isEmpty() || !request.getEmail().matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") || request.getEmail().length() > 100) {
-            validationResponse.append("Invalid email. ");
+        if (request.getEmail() == null || request.getEmail().trim().isEmpty() || !request.getEmail().matches("^(?!\\.)(?!.*\\.\\.)(?!.*\\.$)[a-zA-Z0-9._%+-]{1,64}(?<!\\.)@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\\.[a-zA-Z]{2,100})+$") || request.getEmail().length() > 100 || request.getEmail().length() < 3) {
+            validationResponse.append("Invalid email format. ");
         }
 
         // conditional checks if password is not valid, and appends an error message to the StringBuilder
         if (request.getPassword() == null || request.getPassword().trim().isEmpty() || !request.getPassword().matches("^[a-zA-Z0-9!@#$%^&*()\\-_=+]{8,255}$") || request.getPassword().length() < 8 || request.getPassword().length() > 255) {
-            validationResponse.append("Invalid password. ");
+            validationResponse.append("Invalid password format. ");
         }
 
         // checks if the StringBuilder is empty, negates the boolean, so if it's not empty, a response will be returned to the user with all errors
@@ -112,13 +119,18 @@ public class AuthenticationService {
         }
 
 
-        // authenticates the request using .authenticate from the AuthenticationManager and creates a new UsernamePasswordAuthenticationToken as an argument passed with user email and password
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+        try {
+            // authenticates the request using .authenticate from the AuthenticationManager and creates a new UsernamePasswordAuthenticationToken as an argument passed with user email and password
+            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+        } catch (AuthenticationException e) {
+            return new ResponseEntity<>(new AuthenticationResponse("Invalid username and/or password."), HttpStatus.UNAUTHORIZED);
+        }
+
         var user = userRepository.findByUserEmail(request.getEmail()).orElseThrow();
 
         // generates new JSON web token using .generateJwt method from the jwtUtil class. Inserts user data as an argument, then returns AuthenticationResponse with the generated token
         var jwtToken = jwtUtil.generateJwt(user);
 
-        return new ResponseEntity<>(new AuthenticationResponse(jwtToken, true, "Login Successful"), HttpStatus.OK);
+        return new ResponseEntity<>(new AuthenticationResponse(jwtToken, true, "Login Successful!"), HttpStatus.OK);
     }
 }
