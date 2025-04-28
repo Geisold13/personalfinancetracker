@@ -6,6 +6,7 @@ import capstone.personalfinancetracker.app.Entities.IncomeReport;
 import capstone.personalfinancetracker.app.Entities.IncomeStream;
 import capstone.personalfinancetracker.app.Entities.User;
 import capstone.personalfinancetracker.app.Payload.Request.IncomeReportRequest;
+import capstone.personalfinancetracker.app.Payload.Response.GenericResponse;
 import capstone.personalfinancetracker.app.Payload.Response.IncomeDataResponse;
 import capstone.personalfinancetracker.app.Payload.Response.IncomeReportDataResponse;
 import capstone.personalfinancetracker.app.Payload.Response.IncomeReportsResponse;
@@ -13,6 +14,8 @@ import capstone.personalfinancetracker.app.Repository.IncomeReportRepository;
 import capstone.personalfinancetracker.app.Repository.IncomeStreamRepository;
 import capstone.personalfinancetracker.app.Repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -21,6 +24,7 @@ import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * IncomeServiceImpl is the implementation class of IncomeService
@@ -53,7 +57,7 @@ public class IncomeServiceImpl implements IncomeService {
      * @return - IncomeDataResponse, if successful, will return a success message and the incomeStream Ids,
      *           if not successful, an error message will be returned.
      */
-    public IncomeDataResponse saveAsIncome(IncomeReportRequest request) {
+    public ResponseEntity<IncomeDataResponse> saveAsIncome(IncomeReportRequest request) {
 
         // finds authenticated user
         User authUser = findAuthenticatedUser();
@@ -63,17 +67,23 @@ public class IncomeServiceImpl implements IncomeService {
 
         // conditional returns a response with a "report already exists" message if true
         if (doesReportNameExist) {
-            return new IncomeDataResponse("Report already exists");
+            return new ResponseEntity<>(new IncomeDataResponse("Report already exists."), HttpStatus.BAD_REQUEST);
         }
 
         // creates new IncomeReport that will link to the report's incomeStreams.
         IncomeReport report = new IncomeReport();
+
+        if (request.getMyIncomeReportData().isEmpty()) {
+            return new ResponseEntity<>(new IncomeDataResponse("Report is empty. Needs a minimum of 1 entry to save as."), HttpStatus.BAD_REQUEST);
+        }
 
         // three arraylists initialized, one to store IncomeStreams to be saved in the database, one to store incomeStreamRequests coming from the front end
         // and one to store the incomeStreamIds once saved to the database
         ArrayList<IncomeStream> incomeStreams = new ArrayList<>();
         ArrayList<IncomeStreamDTO> incomeStreamRequests = request.getMyIncomeReportData();
         ArrayList<Integer> incomeStreamIds = new ArrayList<>();
+
+
 
         // for each loop iterates through each incomeStreamRequest
         // each iteration, a new IncomeStream object is created and its fields are populated with the data from the current IncomeStreamRequest.
@@ -113,7 +123,7 @@ public class IncomeServiceImpl implements IncomeService {
         }
 
         // returns IncomeDataResponse with responseMessage and the incomeStreamIds
-        return new IncomeDataResponse("Report saved successfully.", incomeStreamIds);
+        return new ResponseEntity<>(new IncomeDataResponse("Report saved successfully.", incomeStreamIds), HttpStatus.OK);
     }
 
     /**
@@ -123,13 +133,17 @@ public class IncomeServiceImpl implements IncomeService {
      * @param request - Contains report data which include the report name, description, and its corresponding IncomeStreams.
      * @return - IncomeDataResponse
      */
-    public IncomeDataResponse saveIncome(IncomeReportRequest request) {
+    public ResponseEntity<IncomeDataResponse> saveIncome(IncomeReportRequest request) {
 
         // finds authenticated user
         User authUser = findAuthenticatedUser();
 
         // finds current incomeReport by ReportName that was sent from the front end
-        IncomeReport report = incomeReportRepository.findByIncomeReportName(request.getMyReportName()).orElse(null);
+        IncomeReport report = incomeReportRepository.findByIncomeReportNameAndIncomeReportUser(request.getMyReportName(), authUser).orElse(null);
+
+        if (report == null) {
+            return new ResponseEntity<>(new IncomeDataResponse("Report not found."), HttpStatus.BAD_REQUEST);
+        }
 
         // Initializes two ArrayLists, one for incomeDataRequests from the front end,
         // and one to store incomeDataRequest ids, to compare to the database
@@ -222,7 +236,25 @@ public class IncomeServiceImpl implements IncomeService {
         incomeReportRepository.save(report);
 
         // returns new IncomeDataResponse with message and incomeStreamIds
-        return new IncomeDataResponse("Report saved successfully", ids);
+        return new ResponseEntity<>(new IncomeDataResponse("Report saved successfully.", ids), HttpStatus.OK);
+    }
+
+    /**
+     * This method is responsible for deleting an IncomeReport from the database
+     * @param request - contains report name
+     * @return - GenericResponse which returns a response message back to the client (the user on the front end)
+     */
+    public ResponseEntity<GenericResponse> deleteIncome(IncomeReportRequest request) {
+
+        User authUser = findAuthenticatedUser();
+        IncomeReport report = incomeReportRepository.findByIncomeReportNameAndIncomeReportUser(request.getMyReportName(), authUser).orElse(null);
+
+        if (report == null) {
+            return new ResponseEntity<>(new GenericResponse("Report not found."), HttpStatus.BAD_REQUEST);
+        }
+
+        incomeReportRepository.delete(report);
+        return new ResponseEntity<>(new GenericResponse("Report deleted successfully."), HttpStatus.OK);
     }
 
 
@@ -231,7 +263,7 @@ public class IncomeServiceImpl implements IncomeService {
      * @return - IncomeReportsResponse (which contains all associated IncomeReports)
      */
     @Override
-    public IncomeReportsResponse getIncomeReports() {
+    public ResponseEntity<IncomeReportsResponse> getIncomeReports() {
 
         // fetches authenticated user
         User authUser = findAuthenticatedUser();
@@ -239,6 +271,11 @@ public class IncomeServiceImpl implements IncomeService {
         // two ArrayLists are initialized, one stores all reports associated with the authenticated user
         // the other stores IncomeReportDTO's which will be sent back in the response
         ArrayList<IncomeReport> incomeReports = incomeReportRepository.findAllByIncomeReportUser(authUser).orElse(null);
+
+        if (incomeReports == null) {
+            return new ResponseEntity<>(new IncomeReportsResponse("No income reports found."), HttpStatus.OK);
+        }
+
         ArrayList<IncomeReportDTO> incomeReportDTOs = new ArrayList<>();
 
         // for each iterates through each IncomeReport associated with the authenticated user
@@ -263,7 +300,7 @@ public class IncomeServiceImpl implements IncomeService {
         }
 
         // returns the IncomeReportsResponse response with a message, boolean, and the incomeReportsDTO's
-        return new IncomeReportsResponse("Reports retrieved successfully.", true, incomeReportDTOs);
+        return new ResponseEntity<>(new IncomeReportsResponse("Reports retrieved successfully.", true, incomeReportDTOs), HttpStatus.OK);
     }
 
     /**
@@ -271,10 +308,16 @@ public class IncomeServiceImpl implements IncomeService {
      * @param id - id of the specific report
      * @return - IncomeReportDataResponse (includes message, boolean, report name, and list of IncomeStreams)
      */
-    public IncomeReportDataResponse getIncomeReportData(int id) {
+    public ResponseEntity<IncomeReportDataResponse> getIncomeReportData(int id) {
+
+        User authUser = findAuthenticatedUser();
 
         // finds current report based on provided id
-        IncomeReport report = incomeReportRepository.findByIncomeReportId(id);
+        IncomeReport report = incomeReportRepository.findByIncomeReportIdAndIncomeReportUser(id, authUser).orElse(null);
+
+        if (report == null) {
+            return new ResponseEntity<>(new IncomeReportDataResponse("Report with specified id does not exist."), HttpStatus.BAD_REQUEST);
+        }
 
         // grabs report name from report
         String reportName = report.getIncomeReportName();
@@ -301,7 +344,7 @@ public class IncomeServiceImpl implements IncomeService {
         }
 
         // returns incomeReportDataResponse with a message, boolean, report name, and the incomeStreamDTOs
-        return new IncomeReportDataResponse("Reports retrieved successfully.", true, reportName, incomeStreamDTOs);
+        return new ResponseEntity<>(new IncomeReportDataResponse("Report data retrieved successfully.", true, reportName, incomeStreamDTOs), HttpStatus.OK);
     }
 
     /**
