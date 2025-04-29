@@ -1,1 +1,208 @@
-<p>expense-tracker works!</p>
+<section class="expense-tracker-container">
+  <div class="expense-table-container">
+
+    <div class="expense-table">
+      <div class="expense-table-body">
+        <div class="expense-table-header">
+          <div class="expense-header-cell"><h2 class="expense-header-cell-title">Expense Name</h2></div>
+          <div class="expense-header-cell"><h2 class="expense-header-cell-title">Expense Amount</h2></div>
+          <div class="expense-header-cell"><h2 class="expense-header-cell-title">Expense Date</h2></div>
+          <div class="expense-header-cell"><h2 class="expense-header-cell-title">Expense Category</h2></div>
+          <div class="expense-header-cell expense-header-cell-last"><h2 class="expense-header-cell-title">Expense Description</h2></div>
+        </div>
+        <div class="expense-table-row"  *ngFor="let expenseStream of expenseEntries; let i = index" (click)="selectRow(i)" [class.selected] = "selectedRowIndex === i">
+          <div class="expense-table-cell">{{expenseStream.expenseStreamName}}</div>
+          <div class="expense-table-cell">${{expenseStream.expenseStreamAmount}}</div>
+          <div class="expense-table-cell">{{expenseStream.expenseStreamDate}}</div>
+          <div class="expense-table-cell">{{expenseStream.expenseStreamCategory}}</div>
+          <div class="expense-table-cell">{{expenseStream.expenseStreamDescription}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-button-container">
+      <div class="action-button-family-left">
+        <button [disabled]="isButtonDisabled" type="button" class="manipulate-expense-stream-buttons" (click)="onAddExpenseStream()">Add Expense</button>
+        <button [disabled]="isButtonDisabled" type="button" class="manipulate-expense-stream-buttons" (click)="editExpenseStream()">Edit Expense</button>
+        <button [disabled]="isButtonDisabled" type="button" class="manipulate-expense-stream-buttons no-margin-right" (click)="deleteExpenseStream()">Delete Expense</button>
+      </div>
+      <div class="action-button-family-right">
+        <button type="button" class="manipulate-expense-report-buttons" (click)="onLoad()">Load</button>
+        <button type="button" class="manipulate-expense-report-buttons" (click)="onDelete()">Delete</button>
+        <button type="button" class="manipulate-expense-report-buttons" (click)="onClear()">Clear</button>
+        <button type="button" class="manipulate-expense-report-buttons" (click)="onNew()">New</button>
+        <button type="button" class="manipulate-expense-report-buttons" (click)="onSave()">Save</button>
+        <button type="button" class="manipulate-expense-report-buttons no-margin-right" (click)="onSaveAs()">Save As</button>
+      </div>
+    </div>
+    <div class="bottom-information-container">
+      <div class="expense-information-container">
+        <div class="total-expense-container">
+          <div class="total-expense-header-cell"><h2 class="expense-header-cell-title">Total Net Expense</h2></div>
+          <div class="total-expense-table-cell red-text">{{totalExpenseString}}</div>
+        </div>
+        <div class="total-expense-container">
+          <div class="total-expense-header-cell"><h2 class="expense-header-cell-title">Report Name: </h2></div>
+          <div class="total-expense-table-cell">{{currentReportName}}</div>
+        </div>
+      </div>
+      <div class="expense-search-container">
+        <select class="expense-search-selection" [(ngModel)]="streamFilter">
+          <option value="default" selected>Select a Filter</option>
+          <option value="name">Name</option>
+          <option value="date">Date</option>
+          <option value="category">Category</option>
+        </select>
+        <button class="expense-search-button" (click)="onReportStreamSearch()">Search</button>
+        <button class="expense-search-button" (click)="onClearReportStreamSearch()">Clear</button>
+        <input class="expense-search-bar" type="text" placeholder="Search by name, date, or category, depending on filter set." [(ngModel)]="reportDataSearchTerm">
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="add-expense-form-container" *ngIf="showAddExpenseStreamForm">
+  <form class="add-expense-form">
+    <div class="add-expense-form-elements-container">
+      <div class="add-expense-form-element-container">
+        <label class="add-expense-form-element-label" for="expense-name">Expense Name: </label>
+        <input class="add-expense-form-element-input" type="text" id="expense-name" name="expense_name" placeholder="My Expense" [(ngModel)]="expenseStream.expenseStreamName">
+      </div>
+      <div class="add-expense-form-element-container">
+        <label class="add-expense-form-element-label" for="net-amount">Net Amount: </label>
+        <input class="add-expense-form-element-input" type="number" id="net-amount" name="expense_amount" placeholder="0.00" [(ngModel)]="expenseStream.expenseStreamAmount" >
+      </div>
+      <div class="add-expense-form-element-container">
+        <label class="add-expense-form-element-label" for="expense-date">Expense Date: </label>
+        <input class="add-expense-form-element-input" type="date" id="expense-date" name="expense_date" [(ngModel)]="expenseStream.expenseStreamDate">
+      </div>
+      <div class="add-expense-form-element-container">
+        <label class="add-expense-form-element-label" for="expense-category">Category: </label>
+        <select class="add-expense-form-element-input" name="expense_category" id="expense-category" [(ngModel)]="expenseStream.expenseStreamCategory">
+          <option value="none" selected>None</option>
+          <option value="debt">Debt</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="food">Food</option>
+          <option value="groceries">Groceries</option>
+          <option value="insurance">Insurance</option>
+          <option value="investments">Investing</option>
+          <option value="medical">Medical</option>
+          <option value="mortgage">Mortgage</option>
+          <option value="rent">Rent</option>
+          <option value="subscription">Subscription</option>
+          <option value="transportation">Transportation</option>
+          <option value="utilities">Utilities</option>
+          <option value="misc">Misc</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="add-expense-form-element-container">
+        <label class="add-expense-form-element-label" for="expense-description">Description: </label>
+        <textarea class="add-expense-form-element-input" name="expense-description" id="expense-description" placeholder="Expense Description" [(ngModel)]="expenseStream.expenseStreamDescription"></textarea>
+
+      </div>
+
+    </div>
+    <div class="add-expense-form-button-container">
+      <button type="submit" class="add-expense-form-button add-expense-submit-button" (click)="addExpenseStream()">Submit</button>
+      <button type="reset" class="add-expense-form-button">Reset</button>
+      <button type="button" class="add-expense-form-button add-expense-close-button" (click)="closeAddExpenseStreamForm()">Close</button>
+    </div>
+  </form>
+</div>
+<div class="load-report-popup-container" *ngIf="showLoadReportPopup">
+  <div class="load-report-popup">
+    <h2 class="load-report-header"> All Expense Reports </h2>
+
+    <div class="load-report-table-container">
+      <div class="load-report-table-headers-container">
+        <div class="load-report-table-header">Report Name</div>
+        <div class="load-report-table-header">Creation Date</div>
+        <div class="load-report-table-header">Last Saved</div>
+        <div class="load-report-table-header">Description</div>
+      </div>
+      <div class="load-report-table-rows-container" *ngFor="let expenseReport of reportsData; let i = index" (click)="selectReportRow(i)" [class.selected] = "selectedReportRowIndex === i">
+        <div class="load-report-table-cell">{{expenseReport.expenseReportName}}</div>
+        <div class="load-report-table-cell">{{expenseReport.expenseReportDate}}</div>
+        <div class="load-report-table-cell">{{expenseReport.expenseReportLastSaved}}</div>
+        <div class="load-report-table-cell">{{expenseReport.expenseReportDescription}}</div>
+      </div>
+    </div>
+
+    <div class="load-report-bottom-container">
+      <div class="load-report-button-container">
+        <button class="load-report-popup-button" (click)="loadReport()">Load Report</button>
+        <button class="load-report-popup-button" (click)="closeLoadReportPopup()">Go Back</button>
+      </div>
+      <div class="load-report-search-container">
+        <button  class="search-button" (click)="onSearch()">Search</button>
+        <button class="search-button" (click)="onClearSearch()">Clear</button>
+        <input type="text" id="load-report-search" class="load-report-search" [(ngModel)]="searchTerm">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="delete-report-popup-container"  *ngIf="showDeleteExpenseReportPopup">
+  <div class="delete-report-popup">
+    <h2 class="delete-report-popup-header">Are you sure?</h2>
+    <h3 class="delete-report-popup-subheader">Pressing Delete, <br> will delete report FOREVER.</h3>
+    <div class="delete-report-popup-messages">
+      <small class="success" *ngIf="showDeleteReportPopupMessageSuccess">{{deleteReportPopupMessageSuccess}}</small>
+      <small class="error" *ngIf="showDeleteReportPopupMessageError">{{deleteReportPopupMessageError}}</small>
+    </div>
+    <div class="delete-report-popup-button-container">
+      <button class="delete-report-popup-button" (click)="deleteReport()">Yes I'm Sure!</button>
+      <button class="delete-report-popup-button" (click)="closeDeleteExpenseReportPopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+<div class="clear-report-popup-container"  *ngIf="showClearReportPopup">
+  <div class="clear-report-popup">
+    <h2 class="clear-report-popup-header">Are you sure?</h2>
+    <h3 class="clear-report-popup-subheader">Pressing Clear will clear the current reports contents without saving.</h3>
+    <div class="clear-report-popup-button-container">
+      <button class="clear-report-popup-button" (click)="clearReport()">Clear Report</button>
+      <button class="clear-report-popup-button" (click)="closeClearReportPopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+<div class="new-report-popup-container"  *ngIf="showNewReportPopup">
+  <div class="new-report-popup">
+    <h2 class="new-report-popup-header">Are you sure?</h2>
+    <h3 class="new-report-popup-subheader new-report-popup-subheader-custom">Pressing Create New will clear the current report and its contents without saving. Make sure to save current report before proceeding.</h3>
+    <div class="new-report-popup-button-container">
+      <button class="new-report-popup-button" (click)="newReport()">Create New</button>
+      <button class="new-report-popup-button" (click)="closeNewReportPopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+<div class="save-as-report-popup-container" *ngIf="showSaveAsScreen">
+  <div class="save-as-report-popup save-as-report-popup-custom">
+    <div class="save-as-report-input-container">
+      <h2 class="save-as-report-popup-header">Report Name</h2>
+      <input class="save-as-report-popup-input" type="text" placeholder="My Report" [(ngModel)]="saveAsReportName" >
+      <input class="save-as-report-popup-input" type="text" placeholder="Report Description" [(ngModel)]="saveAsReportDescription">
+      <small class="error" *ngIf="showSaveAsReportPopupMessageError">{{saveAsReportPopupMessageError}}</small>
+      <small class="success" *ngIf="showSaveAsReportPopupMessageSuccess">{{saveAsReportPopupMessageSuccess}}</small>
+    </div>
+    <div class="save-as-report-popup-button-container">
+      <button class="save-as-report-popup-button"(click)="saveReportAs()">Save Report</button>
+      <button class="save-as-report-popup-button" (click)="closeSaveAsPopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+<div class="save-report-popup-container" *ngIf="showSaveScreen">
+  <div class="save-report-popup">
+    <div class="save-report-input-container">
+      <h2 class="save-report-popup-header">Are you sure?</h2>
+      <h2 class="save-report-popup-header">Current Report: {{currentReportName}}</h2>
+      <small class="error" *ngIf="showSaveReportPopupMessageError">{{saveReportPopupMessageError}}</small>
+      <small class="success" *ngIf="showSaveReportPopupMessageSuccess">{{saveReportPopupMessageSuccess}}</small>
+    </div>
+    <div class="save-report-popup-button-container">
+      <button class="save-report-popup-button" (click)="saveReport()">Save Report</button>
+      <button class="save-report-popup-button" (click)="closeSavePopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+
+
