@@ -1,14 +1,23 @@
-<link rel="stylesheet" href="login-screen.component.css">
+
 <div class="login-screen-container" *ngIf="!showSignupScreen">
   <div class="login-screen">
     <h1 class="login-header">Log in</h1>
-    <form action="" class="login-form">
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
 
-      <input class="login-form-input-field" type="email" name="user_email" placeholder="Email">
-      <input class="login-form-input-field" type="password" name="user_password" placeholder="Password">
+      <input formControlName="email" class="login-form-input-field" type="email" placeholder="Email">
+
+      <input formControlName="password" class="login-form-input-field" type="password" placeholder="Password">
+
     </form>
+    <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+      <small *ngIf="loginForm.get('email')?.hasError('required')" class="error">Email is required.</small>
+    </div>
+    <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+      <small *ngIf="loginForm.get('password')?.hasError('required')" class="error">Password is required.</small>
+    </div>
     <div class="login-form-button-container">
-      <button class="login-form-button login-button" (click) = "login()">Log in</button>
+      <small *ngIf="message" [ngStyle]="{'color': success ? 'green' : 'red' }">{{ message }}</small>
+      <button class="login-form-button login-button" (click) = "onSubmit()">Log in</button>
       <button class="login-form-button sign-up-button" (click) = "toggleSignupScreen()" type="button">Sign Up</button>
       <h5>Don't have an account? Click Sign Up.</h5>
     </div>

@@ -18,7 +18,11 @@
 
 .login-screen {
   width: 400px;
-  height: 350px;
+  height: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
   background-color: white;
   border-radius: 10px;
@@ -27,7 +31,6 @@
 .login-header {
   width: 100%;
   height: auto;
-  border: 1px solid black;
   font-family: Verdana, serif;
 
   padding-top: 50px;
@@ -44,7 +47,6 @@
   width: 100%;
   height: 100px;
   margin-top: 10px;
-  border: 1px solid black;
 }
 
 .login-form-input-field {
@@ -66,7 +68,6 @@
 
   width: 100%;
   height: 150px;
-  border: 1px solid black;
 }
 
 .login-form-button {
@@ -100,4 +101,8 @@
 .sign-up-button:active {
   background-color: black;
   color: white;
+}
+
+.error {
+  color: red;
 }
