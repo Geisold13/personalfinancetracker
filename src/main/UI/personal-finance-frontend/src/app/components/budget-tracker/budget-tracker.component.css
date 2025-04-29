@@ -1,0 +1,799 @@
+.budget-tracker-container {
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+  height: auto;
+}
+
+.budget-table-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  width: 1320px;
+}
+
+
+
+.action-button-container {
+  width: 100%;
+  height: auto;
+
+  margin-top: 10px;
+  margin-bottom: 10px;
+
+  display: flex;
+}
+
+.action-button-family-left {
+  width: 50%;
+  height: auto;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.action-button-family-right {
+  width: 50%;
+  height: auto;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.manipulate-budget-stream-buttons {
+  width: 150px;
+  height: 40px;
+  margin-right: 20px;
+
+  font-size: 16px;
+}
+
+.manipulate-budget-report-buttons {
+  width: 80px;
+  height: 40px;
+  margin-left: 20px;
+
+  font-size: 16px;
+}
+
+.budget-table {
+  display: flex;
+  flex-direction: column;
+
+  max-width: 1320px;
+  width: 100%;
+
+  height: auto;
+
+  border: 1px solid black;
+  box-sizing: border-box;
+}
+
+.budget-table-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+
+  width: 100%;
+  height: 40px;
+}
+
+.budget-header-cell {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25%;
+
+  height: 40px;
+  border: 1px solid black;
+  background-color: rgb(64, 64, 64);
+}
+
+.budget-header-cell-title {
+  color: rgb(200, 200, 200);
+  font-size: 16px;
+}
+
+.budget-table-body {
+  /* Edits the table body such that only five rows can be visible at a time
+     This is because height maxes out at 250px and each row is 50px in height*/
+  height: 400px;
+
+  width: 100%;
+
+  /* All overflowing rows will be viewable with a scroll bar*/
+  overflow-y: scroll;
+
+}
+
+.budget-table-row {
+  display: flex;
+
+  width: 100%;
+  height: 40px;
+
+
+}
+
+.budget-table-cell {
+
+  width: 25%;
+  height: 40px;
+
+  border: 1px solid black;
+  font-size: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+}
+
+
+.bottom-information-container {
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+
+.budget-information-container {
+  width: 40%;
+  height: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+
+}
+
+.budget-search-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+
+  width: 60%;
+}
+
+.budget-search-selection {
+  width: 120px;
+  height: 40px;
+  margin-right: 20px;
+}
+
+.budget-search-button {
+
+  width: 80px;
+  height: 40px;
+
+  margin-right: 20px;
+}
+
+.budget-search-bar {
+
+  width: 380px;
+  height: 40px;
+
+}
+
+
+.total-budget-container {
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 340px;
+  width: 100%;
+}
+
+.total-budget-header-cell{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 340px;
+  width: 100%;
+
+  height: 40px;
+  border: 1px solid black;
+  background-color: rgb(64, 64, 64);
+}
+
+.total-budget-table-cell {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 40px;
+  max-width: 340px;
+  width: 100%;
+
+  border: 1px solid black;
+  box-sizing: border-box;
+}
+
+
+.budget-stats-container {
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 1320px;
+  width: 100%;
+  height: auto;
+  margin-top: 50px;
+
+}
+
+.budget-header-cell-invisible {
+  max-width: 220px;
+  width: 100%;
+  height: 40px;
+  border: solid black;
+  visibility: hidden;
+}
+
+
+
+.budget-table-cell-invisible {
+  max-width: 220px;
+  width: 100%;
+  height: 40px;
+  visibility: hidden;
+}
+
+.selected {
+  background-color: gray;
+  cursor: pointer;
+}
+
+.load-report-popup-container, .clear-report-popup-container, .delete-report-popup-container, .save-as-report-popup-container, .save-report-popup-container, .new-report-popup-container{
+  position: fixed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  inset: 0;
+
+  /* Adds the gray blur background effect to the screen when the form is open */
+  background-color: rgba(145, 145, 145, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.clear-report-popup, .delete-report-popup, .save-as-report-popup, .save-report-popup, .new-report-popup{
+  width: 400px;
+  height: 200px;
+
+  background-color: white;
+
+  border: 1px solid black;
+  border-radius: 10px;
+
+}
+
+.save-as-report-popup-custom {
+  height: 250px;
+}
+
+.save-report-input-container, .save-as-report-input-container {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.clear-report-popup-header, .delete-report-popup-header, .save-as-report-popup-header, .save-report-popup-header, .new-report-popup-header{
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+.clear-report-popup-subheader, .delete-report-popup-subheader, .new-report-popup-subheader {
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.new-report-popup-subheader-custom {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.save-as-report-popup-input {
+  width: 300px;
+  height: 40px;
+
+  margin-top: 20px;
+}
+
+.clear-report-popup-button-container, .delete-report-popup-button-container, .save-as-report-popup-button-container, .save-report-popup-button-container, .new-report-popup-button-container{
+  width: 100%;
+  margin-top: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.clear-report-popup-button, .delete-report-popup-button, .save-as-report-popup-button, .save-report-popup-button, .new-report-popup-button{
+  width: 150px;
+  height: 40px;
+}
+
+.load-report-popup {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  width: 100%;
+  height: 800px;
+
+  padding-left: 50px;
+  padding-right: 50px;
+
+  background-color: white;
+
+  border: 1px solid black;
+  border-radius: 10px;
+}
+
+.load-report-header {
+  width: 100%;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.load-report-table-container {
+
+  max-width: 900px;
+  width: 100%;
+  height: 600px;
+
+  border: 1px solid black;
+
+
+  box-sizing: border-box;
+  overflow-y: scroll;
+}
+
+.load-report-table-headers-container, .load-report-table-rows-container {
+  width: 100%;
+  height: auto;
+
+  display: flex;
+  flex-direction: row;
+}
+
+.load-report-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25%;
+  height: 30px;
+  background-color: rgb(64, 64, 64);
+  color: rgb(200, 200, 200);
+  border: 1px solid black;
+}
+
+.load-report-table-cell {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+  width: 25%;
+  height: 30px;
+  font-size: 14px;
+
+  border: 1px solid black;
+}
+
+.load-report-bottom-container {
+
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+}
+
+.load-report-button-container {
+  width: 50%;
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.load-report-search-container {
+
+  width: 50%;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  margin-top: 20px;
+}
+
+.search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 75px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.load-report-search {
+
+  height: 40px;
+  width: 50%;
+  min-width: 100px;
+
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.load-report-popup-button {
+  width: 45%;
+  height: 40px;
+
+}
+
+/* Styling for add-budget-form-container that holds the add-budget-form and all its child elements */
+.add-budget-form-container {
+
+  /* Removes element from normal document flow and positions it relative to nearest positioned ancestor, this allows top, right, bottom, and left to be used to position element */
+  position: absolute;
+
+  /* Responsible for centering the child elements */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Responsible for centering the add-budget-form-container */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Height and width set to 100% of view port */
+  width: 100vw;
+  height: 100vh;
+
+  /* Adds the gray blur background effect to the screen when the form is open */
+  background-color: rgba(145, 145, 145, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+/* Styling for the add-budget-form */
+.add-budget-form {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  /* Sets width and height properties for the form */
+  width: 400px;
+  height: 550px;
+
+  border: 1px solid black;
+  border-radius: 10px;
+
+  /* Sets background color of form */
+  background-color: white;
+}
+
+/* .add-budget.form-element-container is responsible for styling the container that contains all the form element containers */
+.add-budget-form-elements-container {
+
+  /* Gives vertical space between the top of the form and the container */
+  margin-top: 30px;
+
+}
+
+
+/* .add-budget-form-element-container is a container for each label and corresponding input */
+.add-budget-form-element-container {
+
+  display: flex;
+  align-items: center;
+
+  /* Sets width and height properties of container */
+  width: 100%;
+  height: 40px;
+
+  /* Adds vertical space between each form element */
+  margin-top: 10px;
+
+}
+
+/* Allows the first label and corresponding input to have a gap between the top of the form and itself (makes it look more appealing) */
+.add-budget-form-first-element {
+  margin-top: 50px;
+}
+
+/* .add-budget-form-element-label is responsible for styling the labels in the form */
+.add-budget-form-element-label {
+
+  /* adds both characteristics of block and inline elements, stays on the same line as other inline elements and also respects width, height, margin, and padding properties */
+  display: inline-block;
+
+
+  /* Sets width of each label to be a default 150px */
+  width: 150px;
+}
+
+/* .add-budget-form-element-input is responsible for styling the input fields in the form */
+.add-budget-form-element-input {
+
+  /* Sets width of each input to match the width of the labels for symmetry */
+  width: 150px;
+  height: 40px;
+}
+
+/* .add-budget-form-button-container is a container that encompasses all the buttons as well as sets the styling for the container */
+.add-budget-form-button-container {
+
+  /* Responsible for centering and arranging the child elements (the buttons)*/
+  display: flex;
+  flex-direction: column; /* Aligns the buttons in a column */
+  align-items: center;
+  justify-content: space-between;
+
+  /* Sets width, height, and margin properties for the container*/
+  width: 300px;
+  height: 140px;
+  margin-top: 20px;
+
+
+}
+
+/* .add-budget-form-button is responsible for general styling of the submit, reset, and close buttons */
+.add-budget-form-button {
+
+  /* Sets width and height of the buttons*/
+  width: 300px;
+  height: 40px;
+
+  /* Sets a black border for the buttons */
+  border: 1px solid black;
+}
+
+
+
+
+/* ALL CLASSES AND CORRESPONDING STYLES BELOW ARE RESPONSIBLE FOR
+   CHANGING THE COLOR OF THE BUTTONS ON HOVER AND ON CLICK USING
+   :HOVER AND :ACTIVE, RESET BUTTON USES DEFAULT BUTTON STYLING FROM
+    styles.css GLOBAL STYLE SHEET, SO ITS NOT SHOWN BELOW*/
+.add-budget-submit-button {
+  background-color: rgb(151, 255, 148)
+}
+
+.add-budget-submit-button:hover {
+  background-color: rgb(206, 255, 204);
+}
+
+.add-budget-submit-button:active {
+  background-color: rgba(4, 122, 0);
+  color: white;
+}
+
+.add-budget-close-button {
+  background-color: rgb(255, 87, 87)
+}
+
+.add-budget-close-button:hover {
+  background-color: rgb(252, 144, 144);
+}
+
+.add-budget-close-button:active {
+  background-color: rgb(171, 2, 2);
+  color: white;
+}
+
+
+.delete-report-popup-messages {
+  width: 100%;
+  height: auto;
+  text-align: center;
+}
+
+.error {
+
+  color: red;
+}
+
+.success {
+
+  color: green;
+
+}
+
+.blue-text {
+  color: blue;
+  font-weight: bolder;
+}
+
+@media screen and (max-width: 1210px) {
+
+  .action-button-container {
+    flex-direction: column;
+  }
+
+  .action-button-family-left, .action-button-family-right {
+    width: 100%;
+    margin: 0 0 10px;
+    justify-content: center;
+  }
+
+  .manipulate-budget-report-buttons {
+    margin-left: 0;
+    margin-right: 20px;
+    width: 100px;
+  }
+
+  .manipulate-budget-stream-buttons {
+    width: 220px;
+  }
+
+  .bottom-information-container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .budget-information-container {
+    max-width: 700px;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .budget-search-container {
+    width: 700px;
+    margin-top: 20px;
+  }
+
+  .no-margin-right {
+    margin-right: 0;
+  }
+}
+
+@media screen and (max-width: 814px) {
+
+  .budget-header-cell-title, .budget-table-cell, .total-budget-table-cell {
+    font-size: 12px;
+  }
+
+  .load-report-table-header, .load-report-table-cell {
+    font-size: 14px;
+  }
+
+  .bottom-information-container {
+    margin-bottom: 50px;
+  }
+
+  .load-report-bottom-container {
+    flex-direction: column;
+  }
+
+  .load-report-button-container{
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .load-report-search-container {
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 50px;
+  }
+
+  .load-report-popup-button {
+    max-width: none;
+    width: 45%;
+  }
+
+  .load-report-search {
+    width: 60%;
+  }
+
+  .search-button {
+    max-width: 100px;
+    width: 100%;
+  }
+
+}
+
+@media screen and (max-width: 726px) {
+
+  .manipulate-budget-report-buttons, .manipulate-budget-stream-buttons {
+    margin: 0 0 10px;
+    max-width: 460px;
+    width: 100%;
+  }
+
+  .budget-information-container, .budget-search-container {
+    max-width: 460px;
+    width: 100%;
+  }
+
+  .budget-search-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .budget-search-bar {
+    max-width: 460px;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .budget-search-selection, .budget-search-button {
+    width: 32%;
+
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 656px) {
+
+  .load-report-search-container {
+    justify-content: space-between;
+  }
+
+  .search-button {
+    max-width: none;
+    margin: 0;
+    width: 45%;
+  }
+
+  .load-report-search {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+
+@media screen and (max-width: 604px) {
+
+  .load-report-table-header, .load-report-table-cell {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 462px) {
+
+  .load-report-button-container {
+    flex-direction: column;
+  }
+
+  .load-report-popup-button, .search-button {
+    width: 100%;
+    margin-top: 5px;
+  }
+}
+
