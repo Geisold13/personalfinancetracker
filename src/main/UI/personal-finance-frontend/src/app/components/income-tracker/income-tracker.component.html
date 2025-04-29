@@ -1,82 +1,199 @@
 <section class="income-tracker-container">
   <div class="income-table-container">
-    <div class="action-button-container">
-      <div class="action-button-family">
-        <button type="button" class="manipulate-income-stream-buttons" (click)="toggleForm()">Add Income</button>
-        <button type="button" class="manipulate-income-stream-buttons">Edit Income</button>
-        <button type="button" class="manipulate-income-stream-buttons">Delete Income</button>
-      </div>
-      <div class="action-button-family action-button-family-right">
-        <button type="button" class="manipulate-income-report-buttons">Filter</button>
-        <button type="button" class="manipulate-income-report-buttons">Load</button>
-        <button type="button" class="manipulate-income-report-buttons">Delete</button>
-        <button type="button" class="manipulate-income-report-buttons">New</button>
-        <button type="button" class="manipulate-income-report-buttons">Save</button>
-      </div>
-    </div>
-    <div class="income-table">
-      <div class="income-table-header">
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Income Name</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Net Amount</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Category</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Frequency</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Reoccurring</h2></div>
-        <div class="income-header-cell income-header-cell-last"><h2 class="income-header-cell-title">Date Entered</h2></div>
-      </div>
 
+    <div class="income-table">
       <div class="income-table-body">
-        <div class="income-table-row"  *ngFor="let income of incomeEntries">
-          <div class="income-table-cell">{{income.name}}</div>
-          <div class="income-table-cell">{{income.amount}}</div>
-          <div class="income-table-cell">{{income.category}}</div>
-          <div class="income-table-cell">{{income.frequency}}</div>
-          <div class="income-table-cell">{{income.reoccurring}}</div>
-          <div class="income-table-cell">{{income.date}}</div>
+        <div class="income-table-header">
+          <div class="income-header-cell"><h2 class="income-header-cell-title">Income Name</h2></div>
+          <div class="income-header-cell"><h2 class="income-header-cell-title">Income Amount</h2></div>
+          <div class="income-header-cell"><h2 class="income-header-cell-title">Income Date</h2></div>
+          <div class="income-header-cell"><h2 class="income-header-cell-title">Income Category</h2></div>
+          <div class="income-header-cell income-header-cell-last"><h2 class="income-header-cell-title">Income Description</h2></div>
+        </div>
+        <div class="income-table-row"  *ngFor="let incomeStream of incomeEntries; let i = index" (click)="selectRow(i)" [class.selected] = "selectedRowIndex === i">
+          <div class="income-table-cell">{{incomeStream.incomeStreamName}}</div>
+          <div class="income-table-cell">${{incomeStream.incomeStreamAmount}}</div>
+          <div class="income-table-cell">{{incomeStream.incomeStreamDate}}</div>
+          <div class="income-table-cell">{{incomeStream.incomeStreamCategory}}</div>
+          <div class="income-table-cell">{{incomeStream.incomeStreamDescription}}</div>
         </div>
       </div>
     </div>
-    <div class="income-stats-container">
-      <div class="income-table-header">
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Ytd Income</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Mtd Income</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Wtd Income</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Dtd Income</h2></div>
-        <div class="income-header-cell-invisible"></div>
-        <div class="income-header-cell income-header-cell-last"><h2 class="income-header-cell-title">Total Net Income</h2></div>
+    <div class="action-button-container">
+      <div class="action-button-family-left">
+        <button [disabled]="isButtonDisabled" type="button" class="manipulate-income-stream-buttons" (click)="onAddIncomeStream()">Add Income</button>
+        <button [disabled]="isButtonDisabled" type="button" class="manipulate-income-stream-buttons" (click)="editIncomeStream()">Edit Income</button>
+        <button [disabled]="isButtonDisabled" type="button" class="manipulate-income-stream-buttons no-margin-right" (click)="deleteIncomeStream()">Delete Income</button>
       </div>
-
-        <div class="income-table-row" >
-          <div class="income-table-cell"></div>
-          <div class="income-table-cell"></div>
-          <div class="income-table-cell"></div>
-          <div class="income-table-cell"></div>
-          <div class="income-table-cell-invisible"></div>
-          <div class="income-table-cell income-table-cell-last"></div>
+      <div class="action-button-family-right">
+        <button type="button" class="manipulate-income-report-buttons" (click)="onLoad()">Load</button>
+        <button type="button" class="manipulate-income-report-buttons" (click)="onDelete()">Delete</button>
+        <button type="button" class="manipulate-income-report-buttons" (click)="onClear()">Clear</button>
+        <button type="button" class="manipulate-income-report-buttons" (click)="onNew()">New</button>
+        <button type="button" class="manipulate-income-report-buttons" (click)="onSave()">Save</button>
+        <button type="button" class="manipulate-income-report-buttons no-margin-right" (click)="onSaveAs()">Save As</button>
       </div>
     </div>
-
-    <div class="income-stats-container">
-      <div class="income-table-header">
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Avg Y Income</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Avg M Income</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Avg W Income</h2></div>
-        <div class="income-header-cell"><h2 class="income-header-cell-title">Avg D Income</h2></div>
-        <div class="income-header-cell-invisible"></div>
-        <div class="income-header-cell income-header-cell-last"><h2 class="income-header-cell-title">Time Frame</h2></div>
+    <div class="bottom-information-container">
+      <div class="income-information-container">
+        <div class="total-income-container">
+          <div class="total-income-header-cell"><h2 class="income-header-cell-title">Total Net Income</h2></div>
+          <div class="total-income-table-cell green-text">{{totalIncomeString}}</div>
+        </div>
+        <div class="total-income-container">
+          <div class="total-income-header-cell"><h2 class="income-header-cell-title">Report Name: </h2></div>
+          <div class="total-income-table-cell">{{currentReportName}}</div>
+        </div>
       </div>
-      <div class="income-table-row">
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell"></div>
-        <div class="income-table-cell-invisible"></div>
-        <div class="income-table-cell income-table-cell-last"></div>
+      <div class="income-search-container">
+        <select class="income-search-selection" [(ngModel)]="streamFilter">
+          <option value="default" selected>Select a Filter</option>
+          <option value="name">Name</option>
+          <option value="date">Date</option>
+          <option value="category">Category</option>
+        </select>
+        <button class="income-search-button" (click)="onReportStreamSearch()">Search</button>
+        <button class="income-search-button" (click)="onClearReportStreamSearch()">Clear</button>
+        <input class="income-search-bar" type="text" placeholder="Search by name, date, or category, depending on filter set." [(ngModel)]="reportDataSearchTerm">
       </div>
     </div>
-
-    <app-add-income-form *ngIf="showForm" (toggleForm)="toggleForm()" (incomeAdded)="addIncome($event)"></app-add-income-form>
   </div>
-
 </section>
+<div class="add-income-form-container" *ngIf="showAddIncomeStreamForm">
+  <form class="add-income-form">
+    <div class="add-income-form-elements-container">
+      <div class="add-income-form-element-container">
+        <label class="add-income-form-element-label" for="income-name">Income Name: </label>
+        <input class="add-income-form-element-input" type="text" id="income-name" name="income_name" placeholder="My Income" [(ngModel)]="incomeStream.incomeStreamName">
+      </div>
+      <div class="add-income-form-element-container">
+        <label class="add-income-form-element-label" for="net-amount">Net Amount: </label>
+        <input class="add-income-form-element-input" type="number" id="net-amount" name="income_amount" placeholder="0.00" min=0 [(ngModel)]="incomeStream.incomeStreamAmount" >
+      </div>
+      <div class="add-income-form-element-container">
+        <label class="add-income-form-element-label" for="income-date">Income Date: </label>
+        <input class="add-income-form-element-input" type="date" id="income-date" name="income_date" [(ngModel)]="incomeStream.incomeStreamDate">
+      </div>
+      <div class="add-income-form-element-container">
+        <label class="add-income-form-element-label" for="income-category">Category: </label>
+        <select class="add-income-form-element-input" name="income_category" id="income-category" [(ngModel)]="incomeStream.incomeStreamCategory">
+          <option value="none" selected>None</option>
+          <option value="business">Business</option>
+          <option value="investment">Investment</option>
+          <option value="rental">Rental</option>
+          <option value="retirement">Retirement</option>
+          <option value="salary">Salary</option>
+          <option value="side hustle">Side Hustle</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="add-income-form-element-container">
+        <label class="add-income-form-element-label" for="income-description">Description: </label>
+        <textarea class="add-income-form-element-input" name="income-description" id="income-description" placeholder="Income Description" [(ngModel)]="incomeStream.incomeStreamDescription"></textarea>
 
+      </div>
+
+    </div>
+    <div class="add-income-form-button-container">
+      <button type="submit" class="add-income-form-button add-income-submit-button" (click)="addIncomeStream()">Submit</button>
+      <button type="reset" class="add-income-form-button">Reset</button>
+      <button type="button" class="add-income-form-button add-income-close-button" (click)="closeAddIncomeStreamForm()">Close</button>
+    </div>
+  </form>
+</div>
+<div class="load-report-popup-container" *ngIf="showLoadReportPopup">
+  <div class="load-report-popup">
+    <h2 class="load-report-header"> All Income Reports </h2>
+
+    <div class="load-report-table-container">
+      <div class="load-report-table-headers-container">
+        <div class="load-report-table-header">Report Name</div>
+        <div class="load-report-table-header">Creation Date</div>
+        <div class="load-report-table-header">Last Saved</div>
+        <div class="load-report-table-header">Description</div>
+      </div>
+      <div class="load-report-table-rows-container" *ngFor="let incomeReport of reportsData; let i = index" (click)="selectReportRow(i)" [class.selected] = "selectedReportRowIndex === i">
+        <div class="load-report-table-cell">{{incomeReport.incomeReportName}}</div>
+        <div class="load-report-table-cell">{{incomeReport.incomeReportDate}}</div>
+        <div class="load-report-table-cell">{{incomeReport.incomeReportLastSaved}}</div>
+        <div class="load-report-table-cell">{{incomeReport.incomeReportDescription}}</div>
+      </div>
+    </div>
+
+    <div class="load-report-bottom-container">
+      <div class="load-report-button-container">
+        <button class="load-report-popup-button" (click)="loadReport()">Load Report</button>
+        <button class="load-report-popup-button" (click)="closeLoadReportPopup()">Go Back</button>
+      </div>
+      <div class="load-report-search-container">
+        <button  class="search-button" (click)="onSearch()">Search</button>
+        <button class="search-button" (click)="onClearSearch()">Clear</button>
+        <input type="text" id="load-report-search" class="load-report-search" [(ngModel)]="searchTerm">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="delete-report-popup-container"  *ngIf="showDeleteIncomeReportPopup">
+  <div class="delete-report-popup">
+    <h2 class="delete-report-popup-header">Are you sure?</h2>
+    <h3 class="delete-report-popup-subheader">Pressing Delete, <br> will delete report FOREVER.</h3>
+    <div class="delete-report-popup-messages">
+      <small class="success" *ngIf="showDeleteReportPopupMessageSuccess">{{deleteReportPopupMessageSuccess}}</small>
+      <small class="error" *ngIf="showDeleteReportPopupMessageError">{{deleteReportPopupMessageError}}</small>
+    </div>
+    <div class="delete-report-popup-button-container">
+      <button class="delete-report-popup-button" (click)="deleteReport()">Yes I'm Sure!</button>
+      <button class="delete-report-popup-button" (click)="closeDeleteIncomeReportPopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+<div class="clear-report-popup-container"  *ngIf="showClearReportPopup">
+  <div class="clear-report-popup">
+    <h2 class="clear-report-popup-header">Are you sure?</h2>
+    <h3 class="clear-report-popup-subheader">Pressing Clear will clear the current reports contents without saving.</h3>
+    <div class="clear-report-popup-button-container">
+      <button class="clear-report-popup-button" (click)="clearReport()">Clear Report</button>
+      <button class="clear-report-popup-button" (click)="closeClearReportPopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+<div class="new-report-popup-container"  *ngIf="showNewReportPopup">
+  <div class="new-report-popup">
+    <h2 class="new-report-popup-header">Are you sure?</h2>
+    <h3 class="new-report-popup-subheader new-report-popup-subheader-custom">Pressing Create New will clear the current report and its contents without saving. Make sure to save current report before proceeding.</h3>
+    <div class="new-report-popup-button-container">
+      <button class="new-report-popup-button" (click)="newReport()">Create New</button>
+      <button class="new-report-popup-button" (click)="closeNewReportPopup()">Go Back</button>
+    </div>
+  </div>
+</div>
+<div class="save-as-report-popup-container" *ngIf="showSaveAsScreen">
+  <div class="save-as-report-popup save-as-report-popup-custom">
+    <div class="save-as-report-input-container">
+      <h2 class="save-as-report-popup-header">Report Name</h2>
+      <input class="save-as-report-popup-input" type="text" placeholder="My Report" [(ngModel)]="saveAsReportName" >
+      <input class="save-as-report-popup-input" type="text" placeholder="Report Description" [(ngModel)]="saveAsReportDescription">
+      <small class="error" *ngIf="showSaveAsReportPopupMessageError">{{saveAsReportPopupMessageError}}</small>
+      <small class="success" *ngIf="showSaveAsReportPopupMessageSuccess">{{saveAsReportPopupMessageSuccess}}</small>
+    </div>
+    <div class="save-as-report-popup-button-container">
+      <button class="save-as-report-popup-button"(click)="saveReportAs()">Save Report</button>
+      <button class="save-as-report-popup-button" (click)="closeSaveAsPopup()">Go Back</button>
+   </div>
+  </div>
+</div>
+<div class="save-report-popup-container" *ngIf="showSaveScreen">
+  <div class="save-report-popup">
+    <div class="save-report-input-container">
+      <h2 class="save-report-popup-header">Are you sure?</h2>
+      <h2 class="save-report-popup-header">Current Report: {{currentReportName}}</h2>
+      <small class="error" *ngIf="showSaveReportPopupMessageError">{{saveReportPopupMessageError}}</small>
+      <small class="success" *ngIf="showSaveReportPopupMessageSuccess">{{saveReportPopupMessageSuccess}}</small>
+    </div>
+    <div class="save-report-popup-button-container">
+      <button class="save-report-popup-button" (click)="saveReport()">Save Report</button>
+      <button class="save-report-popup-button" (click)="closeSavePopup()">Go Back</button>
+    </div>
+  </div>
+</div>
 
