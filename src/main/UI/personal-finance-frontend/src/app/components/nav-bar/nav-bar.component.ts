@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 
 @Component({
   selector: 'app-nav-bar',
@@ -9,4 +9,13 @@ import { Component } from '@angular/core';
 })
 export class NavBarComponent {
 
+  @Input() isLoggedIn!: boolean;
+  @Output() isLoggedInData = new EventEmitter<boolean>();
+
+  /**
+   * This method is responsible for logging out of the application when the user clicks the "Log Out" button
+   */
+  onLogout() {
+    this.isLoggedInData.emit(!this.isLoggedIn);
+  }
 }
