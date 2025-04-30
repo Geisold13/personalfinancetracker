@@ -89,6 +89,7 @@ export class SignupScreenComponent {
 
   // message string is initialized
   message = '';
+  success: boolean = false;
 
   /**
    * This method is responsible for making sure user signup data is valid, and then sending that signup data to the backend to be processed
@@ -114,11 +115,13 @@ export class SignupScreenComponent {
         // response if successful
         next: (response) => {
           this.message = response.message;
+          this.success = response.success;
         },
 
         // response if error
         error: (err) => {
           this.message = err.error?.message || 'An error occurred';
+          this.success = false;
         }
       });
     }
