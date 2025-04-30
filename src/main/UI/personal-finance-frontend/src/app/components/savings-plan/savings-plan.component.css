@@ -1,0 +1,271 @@
+/* Styling for add-savings-form-container that holds the add-savings-form and all its child elements */
+.add-savings-form-container {
+
+  width: 100%;
+  height: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Styling for the add-savings-form */
+.add-savings-form {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  /* Sets width and height properties for the form */
+  width: auto;
+  height: auto;
+
+  padding-left: 50px;
+  padding-right: 50px;
+
+  border: 1px solid black;
+  border-radius: 10px;
+
+  /* Sets background color of form */
+  background-color: white;
+
+  margin-bottom: 15px;
+}
+
+/* .add-savings.form-element-container is responsible for styling the container that contains all the form element containers */
+.add-savings-form-elements-container {
+  /* Gives vertical space between the top of the form and the container */
+  margin-top: 30px;
+
+}
+
+
+/* .add-savings-form-element-container is a container for each label and corresponding input */
+.add-savings-form-element-container {
+
+  display: flex;
+  align-items: center;
+
+  /* Sets width and height properties of container */
+  width: 100%;
+  height: 40px;
+
+  /* Adds vertical space between each form element */
+  margin-top: 10px;
+
+}
+
+/* Allows the first label and corresponding input to have a gap between the top of the form and itself (makes it look more appealing) */
+.add-savings-form-first-element {
+  margin-top: 50px;
+}
+
+/* .add-savings-form-element-label is responsible for styling the labels in the form */
+.add-savings-form-element-label {
+
+  /* adds both characteristics of block and inline elements, stays on the same line as other inline elements and also respects width, height, margin, and padding properties */
+  display: inline-block;
+
+
+  /* Sets width of each label to be a default 150px */
+  max-width: 200px;
+  width: 50%;
+}
+
+/* .add-savings-form-element-input is responsible for styling the input fields in the form */
+.add-savings-form-element-input {
+
+  /* Sets width of each input to match the width of the labels for symmetry */
+  max-width: 200px;
+  width: 50%;
+  height: 40px;
+}
+
+/* .add-savings-form-button-container is a container that encompasses all the buttons as well as sets the styling for the container */
+.add-savings-form-button-container {
+
+  /* Responsible for centering and arranging the child elements (the buttons)*/
+  display: flex;
+  flex-direction: column; /* Aligns the buttons in a column */
+  align-items: center;
+  justify-content: space-between;
+
+  /* Sets width, height, and margin properties for the container*/
+  max-width: 400px;
+  width: 100%;
+  height: 90px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+
+}
+
+/* .add-savings-form-button is responsible for general styling of the submit, reset, and close buttons */
+.add-savings-form-button {
+
+  /* Sets width and height of the buttons*/
+  max-width: 400px;
+  width: 100%;
+  height: 40px;
+
+  /* Sets a black border for the buttons */
+  border: 1px solid black;
+}
+
+
+
+
+/* ALL CLASSES AND CORRESPONDING STYLES BELOW ARE RESPONSIBLE FOR
+   CHANGING THE COLOR OF THE BUTTONS ON HOVER AND ON CLICK USING
+   :HOVER AND :ACTIVE, RESET BUTTON USES DEFAULT BUTTON STYLING FROM
+    styles.css GLOBAL STYLE SHEET, SO ITS NOT SHOWN BELOW*/
+.add-savings-submit-button {
+  background-color: rgb(151, 255, 148)
+}
+
+.add-savings-submit-button:hover {
+  background-color: rgb(206, 255, 204);
+}
+
+.add-savings-submit-button:active {
+  background-color: rgba(4, 122, 0);
+  color: white;
+}
+
+.add-savings-close-button {
+  background-color: rgb(255, 87, 87)
+}
+
+.add-savings-close-button:hover {
+  background-color: rgb(252, 144, 144);
+}
+
+.add-savings-close-button:active {
+  background-color: rgb(171, 2, 2);
+  color: white;
+}
+
+.error {
+  margin: 0 auto;
+  color: red;
+}
+
+.success {
+  margin: 0 auto;
+  color: green;
+
+}
+
+.savings-stats-header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  margin-top: 20px;
+}
+
+.savings-stats-container {
+
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+
+  width: 100%;
+
+  margin-top: 5px;
+}
+
+.savings-stats-container-bottom {
+  margin-bottom: 50px;
+}
+
+.savings-stats-large {
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 166px;
+  width: 100%;
+}
+
+.savings-stats {
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 125px;
+  width: 100%;
+}
+
+.savings-header-cell {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 125px;
+  width: 100%;
+  height: 40px;
+  border: 1px solid black;
+  background-color: rgb(64, 64, 64);
+}
+
+.savings-header-cell-large {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 166px;
+  width: 100%;
+  height: 40px;
+  border: 1px solid black;
+  background-color: rgb(64, 64, 64);
+}
+
+
+.savings-header-cell-title {
+  color: rgb(200, 200, 200);
+  font-size: 16px;
+}
+
+.savings-table-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 125px;
+  width: 100%;
+  height: 40px;
+  border: 1px solid black;
+
+}
+
+.savings-table-cell-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 166px;
+  width: 100%;
+  height: 40px;
+  border: 1px solid black;
+}
+
+.text-red {
+  color: red;
+  font-weight: bolder;
+}
+
+.text-green {
+  color: green;
+  font-weight: bolder;
+}
+
+@media screen and (max-width: 462px) {
+
+  .savings-header-cell-title, .savings-table-cell, .savings-table-cell-large, .add-savings-form-element-label, .savings-stats-header {
+    font-size: 12px;
+  }
+}
+

@@ -1,1 +1,70 @@
-<p>savings-plan works!</p>
+<div class="add-savings-form-container">
+  <form class="add-savings-form">
+    <div class="add-savings-form-elements-container">
+      <div class="add-savings-form-element-container">
+        <label class="add-savings-form-element-label" for="net-amount">Desired Savings: </label>
+        <input class="add-savings-form-element-input" type="number" id="net-amount" name="savings_amount" placeholder="0.00" [(ngModel)]="savingsCalculationData.savingsAmount" >
+      </div>
+      <div class="add-savings-form-element-container">
+        <label class="add-savings-form-element-label" for="net-amount">Income Amount: </label>
+        <input class="add-savings-form-element-input" type="number" id="net-income" name="income_amount" placeholder="0.00" [(ngModel)]="savingsCalculationData.income" >
+      </div>
+      <div class="add-savings-form-element-container">
+        <label class="add-savings-form-element-label" for="net-amount">Expenses Amount: </label>
+        <input class="add-savings-form-element-input" type="number" id="net-expenses" name="expenses_amount" placeholder="0.00" [(ngModel)]="savingsCalculationData.expenses" >
+      </div>
+      <div class="add-savings-form-element-container">
+        <label class="add-savings-form-element-label" for="period">Time Period: </label>
+        <select class="add-savings-form-element-input" name="period" id="period" [(ngModel)]="savingsCalculationData.period">
+          <option value="yearly" selected>Yearly</option>
+          <option value="bi-yearly">Bi-Yearly</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="monthly">Monthly</option>
+          <option value="bi-weekly">Bi-Weekly</option>
+          <option value="weekly">Weekly</option>
+          <option value="daily">Daily</option>
+        </select>
+      </div>
+    </div>
+    <small *ngIf="showErrorMessage" class="error">{{errorMessage}}</small>
+    <div class="add-savings-form-button-container">
+      <button type="submit" class="add-savings-form-button add-savings-submit-button" (click)="onSubmit()">Submit</button>
+      <button type="reset" class="add-savings-form-button" (click)="onReset()">Reset</button>
+    </div>
+  </form>
+  <div class="savings-stats-container">
+    <div class="savings-stats-large">
+      <div class="savings-header-cell-large"><h2 class="savings-header-cell-title">Net Earnings: </h2></div>
+      <div class="savings-table-cell-large">{{savingsCalculationData.income - savingsCalculationData.expenses}}</div>
+    </div>
+    <div class="savings-stats-large">
+      <div class="savings-header-cell-large"><h2 class="savings-header-cell-title">Can Save Desired?</h2></div>
+      <div class="savings-table-cell-large">{{canSaveDesired}}</div>
+    </div>
+    <div class="savings-stats-large">
+      <div class="savings-header-cell-large"><h2 class="savings-header-cell-title">Earnings Deficit/Surplus:</h2></div>
+      <div class="savings-table-cell-large" [ngClass]="{'text-red': differenceNeeded < 0, 'text-green': differenceNeeded > 0}">${{differenceNeeded}}</div>
+    </div>
+  </div>
+  <div class="savings-stats-header-container">
+    <h3 class="savings-stats-header">Amount Needed to Save ${{savingsCalculationData.savingsAmount}}, {{savingsCalculationData.period}}. </h3>
+  </div>
+  <div class="savings-stats-container  savings-stats-container-bottom">
+    <div class="savings-stats">
+      <div class="savings-header-cell"><h2 class="savings-header-cell-title">$ Per Year</h2></div>
+      <div class="savings-table-cell">${{savePerYearRounded}}</div>
+    </div>
+    <div class="savings-stats">
+      <div class="savings-header-cell"><h2 class="savings-header-cell-title">$ Per Month</h2></div>
+      <div class="savings-table-cell">${{savePerMonthRounded}}</div>
+    </div>
+    <div class="savings-stats">
+      <div class="savings-header-cell"><h2 class="savings-header-cell-title">$ Per Week</h2></div>
+      <div class="savings-table-cell">${{savePerWeekRounded}}</div>
+    </div>
+    <div class="savings-stats">
+      <div class="savings-header-cell"><h2 class="savings-header-cell-title">$ Per Day</h2></div>
+      <div class="savings-table-cell">${{savePerDayRounded}}</div>
+    </div>
+  </div>
+</div>
