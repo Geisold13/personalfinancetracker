@@ -8,6 +8,7 @@ import {HttpClientModule} from "@angular/common/http";
 import {ExpenseTrackerComponent} from "./components/expense-tracker/expense-tracker.component";
 import {BudgetTrackerComponent} from "./components/budget-tracker/budget-tracker.component";
 import {SavingsPlanComponent} from "./components/savings-plan/savings-plan.component";
+import {AuthService} from "./services/auth-service/auth.service";
 
 @Component({
   selector: 'app-root',
@@ -20,12 +21,19 @@ import {SavingsPlanComponent} from "./components/savings-plan/savings-plan.compo
 export class AppComponent {
   title = 'personal-finance-frontend';
 
-  isIncomeButtonClicked: boolean = false;
+  // boolean fields that represent the state of the four button tabs
+  // true if currently clicked, false if not
+  isIncomeButtonClicked: boolean = true;
   isExpensesButtonClicked: boolean = false;
   isBudgetingButtonClicked: boolean = false;
   isSavingsPlanButtonClicked: boolean = false;
 
   isLoggedIn: boolean = false;
+
+
+  constructor(private authService: AuthService) {
+
+  }
 
   onLogin() {
     this.isLoggedIn = true;
@@ -78,5 +86,10 @@ export class AppComponent {
       this.isBudgetingButtonClicked = false;
 
     }
+  }
+
+  handleLogout(updatedStatus: boolean) {
+    this.isLoggedIn = updatedStatus;
+    this.authService.removeToken();
   }
 }

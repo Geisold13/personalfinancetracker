@@ -1,13 +1,13 @@
 <app-login-screen *ngIf="!isLoggedIn" (loginEvent)="onLogin()"></app-login-screen>
 <div class="main-application-container" *ngIf="isLoggedIn">
-  <app-nav-bar></app-nav-bar>
+  <app-nav-bar [isLoggedIn]="isLoggedIn" (isLoggedInData)="handleLogout($event)"></app-nav-bar>
   <div class="sub-header-container">
     <div class="left-sub-header-container">
       <div class="button-tab-container">
-        <button id="incomeButton" [ngStyle]="isIncomeButtonClicked ? {'height.px': 80, 'background-color': 'black', 'color': 'white'} : {'height.px': 40, 'background-color': 'blue', 'color': 'black'}" (click)="togglePage($event)" class="tab-button">Income</button>
-        <button id="expensesButton" [ngStyle]="isExpensesButtonClicked ? {'height.px': 80, 'background-color': 'black', 'color': 'white'} : {'height.px': 40, 'background-color': 'blue', 'color': 'black'}"  (click)="togglePage($event)" class="tab-button">Expenses</button>
-        <button id="budgetingButton" [ngStyle]="isBudgetingButtonClicked ? {'height.px': 80, 'background-color': 'black', 'color': 'white'} : {'height.px': 40, 'background-color': 'blue', 'color': 'black'}" (click)="togglePage($event)" class="tab-button">Budgeting</button>
-        <button id="savingsPlanButton" [ngStyle]="isSavingsPlanButtonClicked ? {'height.px': 80, 'background-color': 'black', 'color': 'white'} : {'height.px': 40, 'background-color': 'blue', 'color': 'black'}" (click)="togglePage($event)" class="tab-button">Savings Plan</button>
+        <button id="incomeButton" [ngStyle]="isIncomeButtonClicked ? {'height.px': 60, 'background-color': 'rgb(0, 149, 255)', 'color': 'white'} : {'height.px': 40, 'background-color': 'rgb(0, 149, 255)', 'color': 'black'}" (click)="togglePage($event)" class="tab-button">Income</button>
+        <button id="expensesButton" [ngStyle]="isExpensesButtonClicked ? {'height.px': 60, 'background-color': 'rgb(0, 149, 255)', 'color': 'white'} : {'height.px': 40, 'background-color': 'rgb(0, 149, 255)', 'color': 'black'}"  (click)="togglePage($event)" class="tab-button">Expenses</button>
+        <button id="budgetingButton" [ngStyle]="isBudgetingButtonClicked ? {'height.px': 60, 'background-color': 'rgb(0, 149, 255)', 'color': 'white'} : {'height.px': 40, 'background-color': 'rgb(0, 149, 255)', 'color': 'black'}" (click)="togglePage($event)" class="tab-button">Budgeting</button>
+        <button id="savingsPlanButton" [ngStyle]="isSavingsPlanButtonClicked ? {'height.px': 60, 'background-color': 'rgb(0, 149, 255)', 'color': 'white'} : {'height.px': 40, 'background-color': 'rgb(0, 149, 255)', 'color': 'black'}" (click)="togglePage($event)" class="tab-button">Savings Calculator</button>
       </div>
     </div>
   </div>

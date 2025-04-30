@@ -1,28 +1,20 @@
 .main-application-container {
   width: 100%;
-  height: 100vh;
-  border: 1px solid black;
+  height: auto;
 }
 
 .sub-header-container {
-
   display: flex;
   justify-content: center;
 
   width: 100%;
   height: auto;
   margin-top: 50px;
-
-  border: 1px solid red;
-
 }
 
 .left-sub-header-container {
-
-  width: 1326px;
+  width: auto;
   height: auto;
-
-  border: 1px solid blue;
 }
 
 .button-tab-container {
@@ -31,19 +23,20 @@
   align-items: flex-end;
   justify-content: center;
 
-  width: 330px;
+  margin-left: 3px;
+  width: 320px;
   height: 80px;
-  border: 1px solid black;
-
 }
 
 .tab-button {
   width: 80px;
   height: auto;
 
+  box-sizing: border-box;
+
+  border-bottom: none;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-
 }
 
 
