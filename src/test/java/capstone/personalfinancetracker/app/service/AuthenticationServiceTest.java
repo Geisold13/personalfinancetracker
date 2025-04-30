@@ -47,6 +47,9 @@ public class AuthenticationServiceTest {
     JwtUtil jwtUtil;
 
     @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @Mock
     AuthenticationManager authenticationManager;
 
     @InjectMocks
