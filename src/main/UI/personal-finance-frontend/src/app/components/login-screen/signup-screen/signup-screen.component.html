@@ -1,17 +1,46 @@
 <div class="signup-screen-container">
   <div class="signup-screen">
     <h1 class="signup-header">Sign Up</h1>
-    <form action="" class="signup-form">
-      <input class="signup-form-input-field" type="text" name="signup_user_firstname" placeholder="First Name">
-      <input class="signup-form-input-field" type="text" name="signup_user_lastname" placeholder="Last Name">
-      <input class="signup-form-input-field" type="email" name="signup_user_email" placeholder="Email">
-      <input class="signup-form-input-field" type="password" name="signup_user_password" placeholder="Password">
-      <input class="signup-form-input-field" type="password" name="signup_user_confirm_password" placeholder="Confirm Password">
+    <form class="signup-form" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <div *ngIf="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched">
+        <small *ngIf="signupForm.get('firstName')?.hasError('required')" class="error">First Name is required.</small>
+        <small *ngIf="signupForm.get('firstName')?.hasError('pattern')" class="error">First Name can only contain letters.</small>
+        <small *ngIf="signupForm.get('firstName')?.hasError('minlength')" class="error">First Name needs to be 2 or more characters.</small>
+        <small *ngIf="signupForm.get('firstName')?.hasError('maxlength')" class="error">First Name needs to be 50 or less characters.</small>
+      </div>
+      <input formControlName="firstName" class="signup-form-input-field" type="text" placeholder="First Name" [ngStyle]="{'border': signupForm.get('firstName')?.valid ? '2px solid lightgreen': ''}">
+      <div *ngIf="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched">
+        <small *ngIf="signupForm.get('lastName')?.hasError('required')" class="error">Last Name is required.</small>
+        <small *ngIf="signupForm.get('lastName')?.hasError('pattern')" class="error">Last Name can only contain letters.</small>
+        <small *ngIf="signupForm.get('lastName')?.hasError('minlength')" class="error">Last Name needs to be 2 or more characters.</small>
+        <small *ngIf="signupForm.get('lastName')?.hasError('maxlength')" class="error">Last Name needs to be 50 or less characters.</small>
+      </div>
+      <input formControlName="lastName" class="signup-form-input-field" type="text" placeholder="Last Name" [ngStyle]="{'border': signupForm.get('lastName')?.valid ? '2px solid lightgreen': ''}">
+
+      <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+        <small *ngIf="signupForm.get('email')?.hasError('required')" class="error">Email is required.</small>
+        <small *ngIf="signupForm.get('email')?.hasError('email')" class="error">Email needs to be in correct format.</small>
+        <small *ngIf="signupForm.get('email')?.hasError('maxlength')" class="error">Email needs to be 100 characters or less.</small>
+      </div>
+      <input formControlName="email" class="signup-form-input-field" type="email" name="signup_user_email" placeholder="Email" [ngStyle]="{'border': signupForm.get('email')?.valid ? '2px solid lightgreen': ''}">
+      <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+        <small *ngIf="signupForm.get('password')?.hasError('required')" class="error">Password is required.</small>
+        <small *ngIf="signupForm.get('password')?.hasError('minlength')" class="error">Password needs to be 8 or more characters.</small>
+        <small *ngIf="signupForm.get('password')?.hasError('maxlength')" class="error">Password needs to be 255 or less characters.</small>
+      </div>
+      <input formControlName="password" class="signup-form-input-field" type="password" placeholder="Password" [ngStyle]="{'border': signupForm.get('password')?.valid ? '2px solid lightgreen': ''}">
+      <input formControlName="confirmPassword" class="signup-form-input-field" type="password" placeholder="Confirm Password">
+      <small *ngIf="!passwordMatch" class="error">passwords don't match.</small>
+      <small *ngIf="passwordMatch" class="success">passwords match!</small>
+
 
     </form>
     <div class="signup-form-button-container">
-      <button class="signup-form-button signup-button">Sign Up!</button>
+      <small *ngIf="message" [ngStyle]="{'color': success ? 'green' : 'red' }"> {{ message }} </small>
+      <button class="signup-form-button signup-button" type="submit" (click)="onSubmit()">Sign Up!</button>
       <button class="signup-form-button back-button" (click)="signup()">Back to Log In</button>
+      <h5>Already have an account? Click Back to Log in.</h5>
     </div>
+
   </div>
 </div>
