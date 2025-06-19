@@ -70,20 +70,7 @@
       <div class="add-budget-form-element-container">
         <label class="add-budget-form-element-label" for="budget-category">Category: </label>
         <select class="add-budget-form-element-input" name="budget_category" id="budget-category" [(ngModel)]="budgetStream.budgetStreamCategory">
-          <option value="none" selected>None</option>
-          <option value="child-education">Childcare/Education</option>
-          <option value="debt">Debt Payments</option>
-          <option value="entertainment">Entertainment</option>
-          <option value="housing">Housing</option>
-          <option value="insurance">Insurance</option>
-          <option value="investments">Investments</option>
-          <option value="retirement">Retirement</option>
-          <option value="savings">Savings</option>
-          <option value="subscriptions">Subscriptions</option>
-          <option value="transportation">Transportation</option>
-          <option value="utilities">Utilities</option>
-          <option value="misc">Misc</option>
-          <option value="other">Other</option>
+          <option *ngFor="let budgetCategory of budgetCategories" [value]="budgetCategory.budgetCategoryName">{{budgetCategory.budgetCategoryName}}</option>
         </select>
       </div>
       <div class="add-budget-form-element-container">

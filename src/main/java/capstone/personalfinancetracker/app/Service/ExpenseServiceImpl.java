@@ -1,14 +1,13 @@
 package capstone.personalfinancetracker.app.Service;
 
+import capstone.personalfinancetracker.app.DTO.ExpenseCategoryDTO;
 import capstone.personalfinancetracker.app.DTO.ExpenseReportDTO;
 import capstone.personalfinancetracker.app.DTO.ExpenseStreamDTO;
-import capstone.personalfinancetracker.app.Entities.ExpenseReport;
-import capstone.personalfinancetracker.app.Entities.ExpenseStream;
-import capstone.personalfinancetracker.app.Entities.IncomeReport;
-import capstone.personalfinancetracker.app.Entities.User;
+import capstone.personalfinancetracker.app.Entities.*;
 import capstone.personalfinancetracker.app.Payload.Request.ExpenseReportRequest;
 import capstone.personalfinancetracker.app.Payload.Request.IncomeReportRequest;
 import capstone.personalfinancetracker.app.Payload.Response.*;
+import capstone.personalfinancetracker.app.Repository.ExpenseCategoryRepository;
 import capstone.personalfinancetracker.app.Repository.ExpenseReportRepository;
 import capstone.personalfinancetracker.app.Repository.ExpenseStreamRepository;
 import capstone.personalfinancetracker.app.Repository.UserRepository;
@@ -37,13 +36,15 @@ public class ExpenseServiceImpl implements ExpenseService {
     // private repository interfaces are declared that will be injected and used in the service
     private final ExpenseStreamRepository expenseStreamRepository;
     private final ExpenseReportRepository expenseReportRepository;
+    private final ExpenseCategoryRepository expenseCategoryRepository;
     private final UserRepository userRepository;
 
     // repositories are injected
     @Autowired
-    public ExpenseServiceImpl(ExpenseStreamRepository expenseStreamRepository, ExpenseReportRepository expenseReportRepository, UserRepository userRepository) {
+    public ExpenseServiceImpl(ExpenseStreamRepository expenseStreamRepository, ExpenseReportRepository expenseReportRepository, ExpenseCategoryRepository expenseCategoryRepository, UserRepository userRepository) {
         this.expenseStreamRepository = expenseStreamRepository;
         this.expenseReportRepository = expenseReportRepository;
+        this.expenseCategoryRepository = expenseCategoryRepository;
         this.userRepository = userRepository;
     }
 
@@ -363,6 +364,26 @@ public class ExpenseServiceImpl implements ExpenseService {
 
         return userRepository.findByUserEmail(username).orElse(null);
     }
+
+    public ResponseEntity<CategoriesResponse<ExpenseCategoryDTO>> getExpenseCategories() {
+
+        ArrayList<ExpenseCategory> expenseCategories = expenseCategoryRepository.findAllExpenseCategories().orElse(null);
+
+        if (expenseCategories == null) {
+            return new ResponseEntity<>(new CategoriesResponse<>("No expense categories found."), HttpStatus.OK);
+        }
+
+        ArrayList<ExpenseCategoryDTO> categories = new ArrayList<>();
+        for(ExpenseCategory expenseCategory: expenseCategories) {
+
+            ExpenseCategoryDTO current = new ExpenseCategoryDTO();
+            current.setExpenseCategoryName(expenseCategory.getExpenseCategory());
+            categories.add(current);
+        }
+
+        return new ResponseEntity<>(new CategoriesResponse<>(categories), HttpStatus.OK);
+    }
+
 
 }
 

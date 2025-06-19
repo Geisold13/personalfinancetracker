@@ -37,6 +37,11 @@ export class AppComponent {
 
   onLogin() {
     this.isLoggedIn = true;
+
+    this.isIncomeButtonClicked = true;
+    this.isExpensesButtonClicked = false;
+    this.isBudgetingButtonClicked = false;
+    this.isSavingsPlanButtonClicked = false;
   }
 
 

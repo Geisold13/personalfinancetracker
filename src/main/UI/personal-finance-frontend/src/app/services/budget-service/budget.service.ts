@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {Observable} from "rxjs";
+import {environment} from "../../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -14,12 +15,13 @@ import {Observable} from "rxjs";
 export class BudgetService {
 
   // links to the backend url api endpoints
-  private saveAsBudgetReportApiUrl = 'http://localhost:8080/budget/saveasreport';
-  private saveBudgetReportApiUrl = 'http://localhost:8080/budget/savereport';
-  private getBudgetReportsApiUrl = 'http://localhost:8080/budget/getallreports';
-  private getBudgetReportApiUrl = 'http://localhost:8080/budget/getreport';
-  private deleteBudgetReportApiUrl = 'http://localhost:8080/budget/deletereport';
+  private saveAsBudgetReportApiUrl = `${environment.API_BASE_URL}/budget/saveasreport`;
+  private saveBudgetReportApiUrl = `${environment.API_BASE_URL}/budget/savereport`;
+  private getBudgetReportsApiUrl = `${environment.API_BASE_URL}/budget/getallreports`;
+  private getBudgetReportApiUrl = `${environment.API_BASE_URL}/budget/getreport`;
+  private deleteBudgetReportApiUrl = `${environment.API_BASE_URL}/budget/deletereport`;
 
+  private getBudgetCategoriesApiUrl = `${environment.API_BASE_URL}/budget/getcategories`;
   constructor(private http: HttpClient) { }
 
   // HTTP POST AND GET METHODS ARE BELOW
@@ -42,6 +44,10 @@ export class BudgetService {
 
   getBudgetReport(id: number): Observable<any> {
     return this.http.get(`${this.getBudgetReportApiUrl}/${id}`, {withCredentials: true})
+  }
+
+  getBudgetCategories(): Observable<any> {
+    return this.http.get(`${this.getBudgetCategoriesApiUrl}`, {withCredentials: true})
   }
 }
 

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {Observable} from "rxjs";
 import {User} from "../../models/user.model";
+import {environment} from "../../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +15,8 @@ import {User} from "../../models/user.model";
 export class UserService {
 
   // links to the backend url api endpoints
-  private signupApiUrl = 'http://localhost:8080/api/auth/register';
-  private loginApiUrl = 'http://localhost:8080/api/auth/authenticate';
+  private signupApiUrl = `${environment.API_BASE_URL}/auth/register`;
+  private loginApiUrl = `${environment.API_BASE_URL}/auth/authenticate`;
 
   constructor(private http: HttpClient) { }
 

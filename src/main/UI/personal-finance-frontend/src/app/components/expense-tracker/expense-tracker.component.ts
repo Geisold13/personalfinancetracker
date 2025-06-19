@@ -1,10 +1,11 @@
-import {ChangeDetectorRef, Component} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {FormsModule} from "@angular/forms";
 import {NgForOf, NgIf} from "@angular/common";
 import {ExpenseStream} from "../../models/expense-stream.model";
 import {ExpenseService} from "../../services/expense-service/expense.service";
 import {ExpenseReport} from "../../models/expense-report.model";
 import {IncomeStream} from "../../models/income-stream.model";
+import {ExpenseCategory} from "../../models/expense-category.model";
 
 @Component({
   selector: 'app-expense-tracker',
@@ -23,7 +24,7 @@ import {IncomeStream} from "../../models/income-stream.model";
  * visibility of popups and messages, calculating totals, setting and changing values of different variables with the component, and fetching and sending
  * data to the backend via the ExpenseService.
  */
-export class ExpenseTrackerComponent {
+export class ExpenseTrackerComponent implements OnInit {
 
   // ExpenseStream object initialized to be used in the ExpenseTrackerComponent
   expenseStream: ExpenseStream = {
@@ -41,6 +42,11 @@ export class ExpenseTrackerComponent {
   // constructor injects the ChangeDetectorRef and the ExpenseService
   constructor(private cd: ChangeDetectorRef, private expenseService: ExpenseService) {
 
+  }
+
+  expenseCategories: ExpenseCategory[] = [];
+  ngOnInit() {
+    this.getExpenseCategories();
   }
 
   /**
@@ -813,6 +819,21 @@ export class ExpenseTrackerComponent {
       });
     }
 
+  }
+
+  getExpenseCategories() {
+
+    this.expenseService.getExpenseCategories().subscribe({
+
+      next: (data) => {
+        this.expenseCategories = data.categories;
+      },
+
+      error: (error) => {
+        console.error("Error fetching expense categories", error);
+      }
+
+    });
   }
 
 }

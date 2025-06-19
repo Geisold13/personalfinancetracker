@@ -1,14 +1,13 @@
 package capstone.personalfinancetracker.app.Service;
 
 
+import capstone.personalfinancetracker.app.DTO.BudgetCategoryDTO;
 import capstone.personalfinancetracker.app.DTO.BudgetReportDTO;
 import capstone.personalfinancetracker.app.DTO.BudgetStreamDTO;
-import capstone.personalfinancetracker.app.Entities.BudgetReport;
-import capstone.personalfinancetracker.app.Entities.BudgetStream;
-import capstone.personalfinancetracker.app.Entities.ExpenseReport;
-import capstone.personalfinancetracker.app.Entities.User;
+import capstone.personalfinancetracker.app.Entities.*;
 import capstone.personalfinancetracker.app.Payload.Request.BudgetReportRequest;
 import capstone.personalfinancetracker.app.Payload.Response.*;
+import capstone.personalfinancetracker.app.Repository.BudgetCategoryRepository;
 import capstone.personalfinancetracker.app.Repository.BudgetReportRepository;
 import capstone.personalfinancetracker.app.Repository.BudgetStreamRepository;
 import capstone.personalfinancetracker.app.Repository.UserRepository;
@@ -35,13 +34,15 @@ public class BudgetServiceImpl implements BudgetService {
     // private repository interfaces are declared that will be injected and used in the service
     private final BudgetStreamRepository budgetStreamRepository;
     private final BudgetReportRepository budgetReportRepository;
+    private final BudgetCategoryRepository budgetCategoryRepository;
     private final UserRepository userRepository;
 
     // repositories are injected
     @Autowired
-    public BudgetServiceImpl(BudgetStreamRepository budgetStreamRepository, BudgetReportRepository budgetReportRepository, UserRepository userRepository) {
+    public BudgetServiceImpl(BudgetStreamRepository budgetStreamRepository, BudgetReportRepository budgetReportRepository, BudgetCategoryRepository budgetCategoryRepository, UserRepository userRepository) {
         this.budgetStreamRepository = budgetStreamRepository;
         this.budgetReportRepository = budgetReportRepository;
+        this.budgetCategoryRepository = budgetCategoryRepository;
         this.userRepository = userRepository;
     }
 
@@ -356,6 +357,26 @@ public class BudgetServiceImpl implements BudgetService {
         String username = userDetails.getUsername();
 
         return userRepository.findByUserEmail(username).orElse(null);
+    }
+
+    public ResponseEntity<CategoriesResponse<BudgetCategoryDTO>> getBudgetCategories() {
+
+        ArrayList<BudgetCategory> budgetCategories = budgetCategoryRepository.findAllBudgetCategories().orElse(null);
+
+        if (budgetCategories == null) {
+            return new ResponseEntity<>(new CategoriesResponse<>("No budget categories found."), HttpStatus.OK);
+        }
+
+        ArrayList<BudgetCategoryDTO> categories = new ArrayList<>();
+        for(BudgetCategory budgetCategory: budgetCategories) {
+
+            BudgetCategoryDTO current = new BudgetCategoryDTO();
+            current.setBudgetCategoryName(budgetCategory.getBudgetCategory());
+            categories.add(current);
+        }
+
+        return new ResponseEntity<>(new CategoriesResponse<>(categories), HttpStatus.OK);
+
     }
 
 }

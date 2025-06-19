@@ -6,7 +6,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  *  This WebConfig class configures Cross-Origin Resource Sharing (CORS) in the Spring boot app.
- *  It ensures the angular front end at "http://localhost:4200" can make requests to the spring boot
+ *  It ensures the angular front end at "http://localhost:4200" for local development
+ *  and "https://personalfinancetracker.org" for production can make requests to the spring boot
  *  backend
  */
 
@@ -18,7 +19,7 @@ public class WebConfig implements WebMvcConfigurer {
     /**
      * This is an overridden method from WebMvcConfigurer use to configure CORS settings
      * .addMapping - specifies the URL pattern for which CORS should be enabled (/**) means all backend paths
-     * .allowedOrigins - Defines which origins are allowed to make requests to the backend (only http://localhost:4200 is allowed)
+     * .allowedOrigins - Defines which origins are allowed to make requests to the backend (only http://localhost:4200 for dev and https://personalfinancetracker.org for production is allowed)
      * .allowedMethods - Defines which HTTP methods are allowed from the frontend.
      * .allowedHeaders - Defines the allowed HTTP headers to be sent in the request.
      * @param registry
@@ -27,7 +28,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
 
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:4200")
+                .allowedOrigins("https://personalfinancetracker.org", "http://localhost:4200")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true);

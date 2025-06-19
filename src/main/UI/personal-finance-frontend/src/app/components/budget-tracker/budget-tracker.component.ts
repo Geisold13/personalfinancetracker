@@ -1,10 +1,11 @@
-import {ChangeDetectorRef, Component} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {BudgetStream} from "../../models/budget-stream.model";
 import {BudgetService} from "../../services/budget-service/budget.service";
 import {BudgetReport} from "../../models/budget-report.model";
 import {FormsModule} from "@angular/forms";
 import {NgForOf, NgIf} from "@angular/common";
 import {IncomeStream} from "../../models/income-stream.model";
+import {BudgetCategory} from "../../models/budget-category.model";
 
 @Component({
   selector: 'app-budget-tracker',
@@ -23,7 +24,7 @@ import {IncomeStream} from "../../models/income-stream.model";
  * visibility of popups and messages, calculating totals, setting and changing values of different variables with the component, and fetching and sending
  * data to the backend via the BudgetService.
  */
-export class BudgetTrackerComponent {
+export class BudgetTrackerComponent implements OnInit {
 
   // BudgetStream object initialized to be used in the BudgetTrackerComponent
   budgetStream: BudgetStream = {
@@ -40,6 +41,11 @@ export class BudgetTrackerComponent {
   // constructor injects the ChangeDetectorRef and the BudgetService
   constructor(private cd: ChangeDetectorRef, private budgetService: BudgetService) {
 
+  }
+
+  budgetCategories: BudgetCategory[] = [];
+  ngOnInit() {
+    this.getBudgetCategories();
   }
 
   /**
@@ -800,6 +806,21 @@ export class BudgetTrackerComponent {
       });
     }
 
+  }
+
+  getBudgetCategories() {
+
+    this.budgetService.getBudgetCategories().subscribe({
+
+      next: (data) => {
+        this.budgetCategories = data.categories;
+      },
+
+      error: (error) => {
+        console.error("Error fetching budget categories", error);
+      }
+
+    });
   }
 
 }

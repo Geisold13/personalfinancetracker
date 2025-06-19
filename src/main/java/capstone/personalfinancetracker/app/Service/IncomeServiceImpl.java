@@ -1,15 +1,15 @@
 package capstone.personalfinancetracker.app.Service;
 
+import capstone.personalfinancetracker.app.DTO.IncomeCategoryDTO;
 import capstone.personalfinancetracker.app.DTO.IncomeReportDTO;
 import capstone.personalfinancetracker.app.DTO.IncomeStreamDTO;
+import capstone.personalfinancetracker.app.Entities.IncomeCategory;
 import capstone.personalfinancetracker.app.Entities.IncomeReport;
 import capstone.personalfinancetracker.app.Entities.IncomeStream;
 import capstone.personalfinancetracker.app.Entities.User;
 import capstone.personalfinancetracker.app.Payload.Request.IncomeReportRequest;
-import capstone.personalfinancetracker.app.Payload.Response.GenericResponse;
-import capstone.personalfinancetracker.app.Payload.Response.IncomeDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.IncomeReportDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.IncomeReportsResponse;
+import capstone.personalfinancetracker.app.Payload.Response.*;
+import capstone.personalfinancetracker.app.Repository.IncomeCategoryRepository;
 import capstone.personalfinancetracker.app.Repository.IncomeReportRepository;
 import capstone.personalfinancetracker.app.Repository.IncomeStreamRepository;
 import capstone.personalfinancetracker.app.Repository.UserRepository;
@@ -38,13 +38,15 @@ public class IncomeServiceImpl implements IncomeService {
     // private repository interfaces are declared that will be injected and used in the service
     private final IncomeStreamRepository incomeStreamRepository;
     private final IncomeReportRepository incomeReportRepository;
+    private final IncomeCategoryRepository incomeCategoryRepository;
     private final UserRepository userRepository;
 
     // repositories are injected
     @Autowired
-    public IncomeServiceImpl(IncomeStreamRepository incomeStreamRepository, IncomeReportRepository incomeReportRepository, UserRepository userRepository) {
+    public IncomeServiceImpl(IncomeStreamRepository incomeStreamRepository, IncomeReportRepository incomeReportRepository, IncomeCategoryRepository incomeCategoryRepository, UserRepository userRepository) {
         this.incomeStreamRepository = incomeStreamRepository;
         this.incomeReportRepository = incomeReportRepository;
+        this.incomeCategoryRepository = incomeCategoryRepository;
         this.userRepository = userRepository;
     }
 
@@ -368,5 +370,26 @@ public class IncomeServiceImpl implements IncomeService {
 
         return userRepository.findByUserEmail(username).orElse(null);
     }
+
+    public ResponseEntity<CategoriesResponse<IncomeCategoryDTO>> getIncomeCategories() {
+
+        ArrayList<IncomeCategory> incomeCategories = incomeCategoryRepository.findAllIncomeCategories().orElse(null);
+
+        if (incomeCategories == null) {
+            return new ResponseEntity<>(new CategoriesResponse<>("No income categories found."), HttpStatus.OK);
+        }
+
+        ArrayList<IncomeCategoryDTO> categories = new ArrayList<>();
+        for(IncomeCategory incomeCategory: incomeCategories) {
+
+            IncomeCategoryDTO current = new IncomeCategoryDTO();
+            current.setIncomeCategoryName(incomeCategory.getIncomeCategory());
+            categories.add(current);
+        }
+
+        return new ResponseEntity<>(new CategoriesResponse<>(categories), HttpStatus.OK);
+
+    }
+
 
 }

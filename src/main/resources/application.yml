@@ -2,10 +2,10 @@ spring:
   application:
     name: personal-finance-tracker-app
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/personal_finance_application?useSSL=false&useUnicode=yes&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://personal-finance-tracker-db.c6jo8igqw84t.us-east-1.rds.amazonaws.com:3306/personal_finance_tracker_db?useSSL=true&requireSSL=true&verifyServerCertificate=false
     username: Geisold13
     password: geballer1313B
-    driver-class-name: com.mysql.jdbc.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: update
@@ -27,3 +27,10 @@ logging:
     org:
       springframework:
         security: DEBUG
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

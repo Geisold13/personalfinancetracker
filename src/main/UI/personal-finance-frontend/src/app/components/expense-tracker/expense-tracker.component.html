@@ -78,21 +78,7 @@
       <div class="add-expense-form-element-container">
         <label class="add-expense-form-element-label" for="expense-category">Category: </label>
         <select class="add-expense-form-element-input" name="expense_category" id="expense-category" [(ngModel)]="expenseStream.expenseStreamCategory">
-          <option value="none" selected>None</option>
-          <option value="debt">Debt</option>
-          <option value="entertainment">Entertainment</option>
-          <option value="food">Food</option>
-          <option value="groceries">Groceries</option>
-          <option value="insurance">Insurance</option>
-          <option value="investments">Investing</option>
-          <option value="medical">Medical</option>
-          <option value="mortgage">Mortgage</option>
-          <option value="rent">Rent</option>
-          <option value="subscription">Subscription</option>
-          <option value="transportation">Transportation</option>
-          <option value="utilities">Utilities</option>
-          <option value="misc">Misc</option>
-          <option value="other">Other</option>
+          <option *ngFor="let expenseCategory of expenseCategories" [value]="expenseCategory.expenseCategoryName">{{expenseCategory.expenseCategoryName}}</option>
         </select>
       </div>
       <div class="add-expense-form-element-container">

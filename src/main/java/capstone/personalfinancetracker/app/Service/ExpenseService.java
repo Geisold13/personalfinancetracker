@@ -1,12 +1,11 @@
 package capstone.personalfinancetracker.app.Service;
 
+import capstone.personalfinancetracker.app.DTO.BudgetCategoryDTO;
+import capstone.personalfinancetracker.app.DTO.ExpenseCategoryDTO;
 import capstone.personalfinancetracker.app.Entities.User;
 import capstone.personalfinancetracker.app.Payload.Request.ExpenseReportRequest;
 import capstone.personalfinancetracker.app.Payload.Request.IncomeReportRequest;
-import capstone.personalfinancetracker.app.Payload.Response.ExpenseDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.ExpenseReportDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.ExpenseReportsResponse;
-import capstone.personalfinancetracker.app.Payload.Response.GenericResponse;
+import capstone.personalfinancetracker.app.Payload.Response.*;
 import org.springframework.http.ResponseEntity;
 
 /**
@@ -27,5 +26,8 @@ public interface ExpenseService {
     public boolean checkIfReportNameExists(String reportName, User user);
 
     public User findAuthenticatedUser();
+
+    public ResponseEntity<CategoriesResponse<ExpenseCategoryDTO>> getExpenseCategories();
+
 
 }

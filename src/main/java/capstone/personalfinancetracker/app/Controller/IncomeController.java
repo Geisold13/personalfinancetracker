@@ -1,10 +1,9 @@
 package capstone.personalfinancetracker.app.Controller;
 
+import capstone.personalfinancetracker.app.DTO.BudgetCategoryDTO;
+import capstone.personalfinancetracker.app.DTO.IncomeCategoryDTO;
 import capstone.personalfinancetracker.app.Payload.Request.IncomeReportRequest;
-import capstone.personalfinancetracker.app.Payload.Response.GenericResponse;
-import capstone.personalfinancetracker.app.Payload.Response.IncomeDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.IncomeReportDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.IncomeReportsResponse;
+import capstone.personalfinancetracker.app.Payload.Response.*;
 import capstone.personalfinancetracker.app.Service.IncomeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
  *
  */
 @RestController
-@RequestMapping("/income")
+@RequestMapping("/api/income")
 public class IncomeController {
 
     // defines a private IncomeService field that will be used in the controller
@@ -87,4 +86,9 @@ public class IncomeController {
    public ResponseEntity<IncomeReportDataResponse> sendIncomeReport(@PathVariable int id) {
         return incomeService.getIncomeReportData(id);
    }
+
+    @GetMapping("/getcategories")
+    public ResponseEntity<CategoriesResponse<IncomeCategoryDTO>> sendIncomeCategories() {
+        return incomeService.getIncomeCategories();
+    }
 }

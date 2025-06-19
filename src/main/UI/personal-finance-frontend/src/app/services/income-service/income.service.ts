@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {Observable} from "rxjs";
+import {environment} from "../../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -14,11 +15,13 @@ import {Observable} from "rxjs";
 export class IncomeService {
 
   // links to the backend url api endpoints
-  private saveAsIncomeReportApiUrl = 'http://localhost:8080/income/saveasreport';
-  private saveIncomeReportApiUrl = 'http://localhost:8080/income/savereport';
-  private getIncomeReportsApiUrl = 'http://localhost:8080/income/getallreports';
-  private getIncomeReportApiUrl = 'http://localhost:8080/income/getreport'
-  private deleteIncomeReportApiUrl = 'http://localhost:8080/income/deletereport';
+  private saveAsIncomeReportApiUrl = `${environment.API_BASE_URL}/income/saveasreport`;
+  private saveIncomeReportApiUrl = `${environment.API_BASE_URL}/income/savereport`;
+  private getIncomeReportsApiUrl = `${environment.API_BASE_URL}/income/getallreports`;
+  private getIncomeReportApiUrl = `${environment.API_BASE_URL}/income/getreport`;
+  private deleteIncomeReportApiUrl = `${environment.API_BASE_URL}/income/deletereport`;
+
+  private getIncomeCategoriesApiUrl = `${environment.API_BASE_URL}/income/getcategories`;
   constructor(private http: HttpClient) { }
 
 
@@ -42,5 +45,9 @@ export class IncomeService {
 
   getIncomeReport(id: number): Observable<any> {
     return this.http.get(`${this.getIncomeReportApiUrl}/${id}`, {withCredentials: true})
+  }
+
+  getIncomeCategories(): Observable<any> {
+    return this.http.get(`${this.getIncomeCategoriesApiUrl}`, {withCredentials: true})
   }
 }

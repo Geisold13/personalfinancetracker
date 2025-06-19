@@ -1,0 +1,30 @@
+version: "3.8"
+
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - JWT_SECRET_KEY=3a8e23d4bc1a405e8fd4a3d75b7a3f1c59fbe1c3e2f94735ab176d3aa25e8f4d
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./src/main/UI/personal-finance-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+
+networks:
+  app-network:
+    driver: bridge

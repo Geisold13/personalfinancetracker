@@ -1,11 +1,10 @@
 package capstone.personalfinancetracker.app.Controller;
 
+import capstone.personalfinancetracker.app.DTO.BudgetCategoryDTO;
+import capstone.personalfinancetracker.app.DTO.ExpenseCategoryDTO;
 import capstone.personalfinancetracker.app.Payload.Request.ExpenseReportRequest;
 import capstone.personalfinancetracker.app.Payload.Request.IncomeReportRequest;
-import capstone.personalfinancetracker.app.Payload.Response.ExpenseDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.ExpenseReportDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.ExpenseReportsResponse;
-import capstone.personalfinancetracker.app.Payload.Response.GenericResponse;
+import capstone.personalfinancetracker.app.Payload.Response.*;
 import capstone.personalfinancetracker.app.Service.ExpenseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
  *
  */
 @RestController
-@RequestMapping("/expense")
+@RequestMapping("/api/expense")
 public class ExpenseController {
 
     // defines a private ExpenseService field that will be used in the controller
@@ -88,6 +87,11 @@ public class ExpenseController {
     @GetMapping("/getreport/{id}")
     public ResponseEntity<ExpenseReportDataResponse> sendExpenseReport(@PathVariable int id) {
         return expenseService.getExpenseReportData(id);
+    }
+
+    @GetMapping("/getcategories")
+    public ResponseEntity<CategoriesResponse<ExpenseCategoryDTO>> sendExpenseCategories() {
+        return expenseService.getExpenseCategories();
     }
 }
 

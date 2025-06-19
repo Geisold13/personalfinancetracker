@@ -1,10 +1,11 @@
-import {ChangeDetectorRef, Component, Output} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit, Output} from '@angular/core';
 import {NgForOf, NgIf} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {IncomeStream} from "../../models/income-stream.model";
 import {IncomeService} from "../../services/income-service/income.service";
 import {IncomeReport} from "../../models/income-report.model";
 import {BudgetReport} from "../../models/budget-report.model";
+import {IncomeCategory} from "../../models/income-category.model";
 
 @Component({
   selector: 'app-income-tracker',
@@ -23,7 +24,7 @@ import {BudgetReport} from "../../models/budget-report.model";
  * visibility of popups and messages, calculating totals, setting and changing values of different variables with the component, and fetching and sending
  * data to the backend via the IncomeService.
  */
-export class IncomeTrackerComponent {
+export class IncomeTrackerComponent implements OnInit {
 
   // IncomeStream object initialized to be used in the IncomeTrackerComponent
   incomeStream: IncomeStream = {
@@ -40,6 +41,12 @@ export class IncomeTrackerComponent {
 
   // constructor injects the ChangeDetectorRef and the IncomeService
   constructor(private cd: ChangeDetectorRef, private incomeService: IncomeService) {
+
+  }
+
+  incomeCategories: IncomeCategory[] = [];
+  ngOnInit() {
+    this.getIncomeCategories();
 
   }
 
@@ -813,6 +820,22 @@ export class IncomeTrackerComponent {
       });
     }
 
+  }
+
+  getIncomeCategories() {
+
+    this.incomeService.getIncomeCategories().subscribe({
+
+      next: (data) => {
+        this.incomeCategories = data.categories;
+        console.log(this.incomeCategories);
+      },
+
+      error: (error) => {
+        console.error("Error fetching income categories", error);
+      }
+
+    });
   }
 
 }

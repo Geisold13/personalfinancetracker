@@ -76,15 +76,8 @@
       </div>
       <div class="add-income-form-element-container">
         <label class="add-income-form-element-label" for="income-category">Category: </label>
-        <select class="add-income-form-element-input" name="income_category" id="income-category" [(ngModel)]="incomeStream.incomeStreamCategory">
-          <option value="none" selected>None</option>
-          <option value="business">Business</option>
-          <option value="investment">Investment</option>
-          <option value="rental">Rental</option>
-          <option value="retirement">Retirement</option>
-          <option value="salary">Salary</option>
-          <option value="side hustle">Side Hustle</option>
-          <option value="other">Other</option>
+        <select class="add-income-form-element-input" name="income_category" id="income-category"  [(ngModel)]="incomeStream.incomeStreamCategory">
+          <option *ngFor="let incomeCategory of incomeCategories" [value]="incomeCategory.incomeCategoryName">{{incomeCategory.incomeCategoryName}}</option>
         </select>
       </div>
       <div class="add-income-form-element-container">

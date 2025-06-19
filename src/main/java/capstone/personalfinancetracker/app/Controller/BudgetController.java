@@ -1,10 +1,8 @@
 package capstone.personalfinancetracker.app.Controller;
 
+import capstone.personalfinancetracker.app.DTO.BudgetCategoryDTO;
 import capstone.personalfinancetracker.app.Payload.Request.BudgetReportRequest;
-import capstone.personalfinancetracker.app.Payload.Response.BudgetDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.BudgetReportDataResponse;
-import capstone.personalfinancetracker.app.Payload.Response.BudgetReportsResponse;
-import capstone.personalfinancetracker.app.Payload.Response.GenericResponse;
+import capstone.personalfinancetracker.app.Payload.Response.*;
 import capstone.personalfinancetracker.app.Service.BudgetService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
  *
  */
 @RestController
-@RequestMapping("/budget")
+@RequestMapping("/api/budget")
 public class BudgetController {
 
     // defines a private BudgetService field that will be used in the controller
@@ -87,5 +85,10 @@ public class BudgetController {
     @GetMapping("/getreport/{id}")
     public ResponseEntity<BudgetReportDataResponse> sendBudgetReport(@PathVariable int id) {
         return budgetService.getBudgetReportData(id);
+    }
+
+    @GetMapping("/getcategories")
+    public ResponseEntity<CategoriesResponse<BudgetCategoryDTO>> sendBudgetCategories() {
+        return budgetService.getBudgetCategories();
     }
 }
