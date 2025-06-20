@@ -232,7 +232,8 @@ export class BudgetTrackerComponent implements OnInit {
    * This method is responsible for calculating the totalBudget when the BudgetReport with its BudgetStreams are initially loaded in or reloaded into the BudgetTracker UI
    */
   calculateTotalBudgetOnLoadReportData() {
-
+    this.totalBudget = 0;
+    this.totalBudgetString = "$0";
     // conditional iterates through each BudgetStream in the budgetEntries array
     for (let i = 0; i < this.budgetEntries.length; i++) {
 
@@ -786,6 +787,8 @@ export class BudgetTrackerComponent implements OnInit {
 
         // response if successful
         next: (data) => {
+          this.totalBudget = 0;
+          this.totalBudgetString = "$0";
           // saves the report name and data from the response from the backend
           this.currentReportName = data.budgetReportName;
           this.budgetEntries = data.budgetStreams;

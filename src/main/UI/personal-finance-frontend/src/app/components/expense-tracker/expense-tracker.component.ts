@@ -235,7 +235,8 @@ export class ExpenseTrackerComponent implements OnInit {
    * This method is responsible for calculating the totalExpense when the ExpenseReport with its ExpenseStreams are initially loaded in or reloaded into the ExpenseTracker UI
    */
   calculateTotalExpenseOnLoadReportData() {
-
+    this.totalExpense = 0;
+    this.totalExpenseString = "$0"
     // conditional iterates through each ExpenseStream in the expenseEntries array
     for (let i = 0; i < this.expenseEntries.length; i++) {
 
@@ -244,9 +245,11 @@ export class ExpenseTrackerComponent implements OnInit {
 
       // adds the expenseStreamAmount from the current ExpenseStream to the totalExpense
       this.totalExpense = this.totalExpense + expenseStream.expenseStreamAmount;
+      console.log(this.totalExpense);
     }
     // formats the totalExpenseString to include the $ plus the value (this will be shown on the UI)
     this.totalExpenseString = "$" + this.totalExpense;
+    console.log(this.totalExpenseString);
   }
 
   // stores the selectedRowIndex a user clicks on when interacting with the ExpenseStream on the ExpenseTracker
@@ -799,6 +802,8 @@ export class ExpenseTrackerComponent implements OnInit {
 
         // response if successful
         next: (data) => {
+          this.totalExpense = 0;
+          this.totalExpenseString = "$0";
           // saves the report name and data from the response from the backend
           this.currentReportName = data.expenseReportName;
           this.expenseEntries = data.expenseStreams;

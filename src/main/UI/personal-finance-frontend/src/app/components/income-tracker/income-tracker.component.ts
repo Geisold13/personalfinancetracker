@@ -800,6 +800,8 @@ export class IncomeTrackerComponent implements OnInit {
 
         // response if successful
         next: (data) => {
+          this.totalIncome = 0;
+          this.totalIncomeString = "$0";
           // saves the report name and data from the response from the backend
           this.currentReportName = data.incomeReportName;
           this.incomeEntries = data.incomeStreams;
